@@ -1,4 +1,5 @@
 import { MessageCircle, Phone } from "lucide-react";
+import { intlPhone } from "@/lib/phone";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/lib/i18n";
@@ -19,14 +20,14 @@ export default async function RiadPage({ params }: { params: Promise<{ id: strin
   if (!riad) notFound();
   const jobs = await sql`SELECT id, title, trade, status, price, scheduled_date::text AS d FROM jobs WHERE riad_id=${id} ORDER BY scheduled_date DESC NULLS FIRST, id DESC`;
   const invoices = await sql.query(`SELECT id, number, status, issue_date::text AS d, paid_amount, ${invoiceTotalSQL} AS total FROM invoices WHERE riad_id=$1 ORDER BY id DESC`, [id]);
-  const phone = riad.phone?.replace(/\D/g, "");
+  const phone = intlPhone(riad.phone);
   return (
     <div className="space-y-6">
       <PageHeader title={riad.name} />
       {phone && (
         <div className="flex flex-wrap gap-2">
           <a href={`tel:+${phone}`} className="btn-ghost"><Phone className="size-4" />{riad.phone}</a>
-          <a href={`https://wa.me/${phone}`} className="btn-ghost"><MessageCircle className="size-4" />WhatsApp</a>
+          <a href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer" className="btn-ghost"><MessageCircle className="size-4" />WhatsApp</a>
         </div>
       )}
       <RiadForm riad={riad} />
