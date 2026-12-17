@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-terra: #b4532a;
+  --color-terra-dark: #8f3f1f;
+  --color-majorelle: #2f4fb5;
+  --color-cedar: #1f4e3d;
+  --color-sand: #f7f1e7;
+  --color-sand-dark: #ebe0cd;
+  --color-ink: #2a211c;
+  --font-sans: "Inter", "Segoe UI", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-display: "Georgia", "Noto Naskh Arabic", serif;
+}
+
+body { background: var(--color-sand); color: var(--color-ink); }
+
+.zellige {
+  background-color: var(--color-cedar);
+  background-image:
+    radial-gradient(circle at 0 0, transparent 14px, rgba(255,255,255,.06) 15px, transparent 16px),
+    radial-gradient(circle at 100% 100%, transparent 14px, rgba(255,255,255,.06) 15px, transparent 16px),
+    linear-gradient(45deg, rgba(255,255,255,.04) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.04) 75%);
+  background-size: 30px 30px;
+}
+
+@layer components {
+.input { @apply w-full rounded-lg border border-sand-dark bg-white px-3 py-2 text-sm outline-none focus:border-terra focus:ring-2 focus:ring-terra/20; }
+.label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-ink/60; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-terra px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-terra-dark disabled:opacity-50; }
+.btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-sand-dark bg-white px-3 py-1.5 text-sm font-medium text-ink transition hover:bg-sand; }
+.btn-danger { @apply inline-flex items-center justify-center rounded-lg border border-red-200 bg-white px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-50; }
+.card { @apply rounded-2xl border border-sand-dark bg-white p-5 shadow-sm; }
+.table { @apply w-full text-sm; }
+.table th { @apply border-b border-sand-dark px-3 py-2 text-start text-xs font-semibold uppercase tracking-wide text-ink/50; }
+.table td { @apply border-b border-sand px-3 py-2 align-top; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .card { box-shadow: none; border: none; }
+}

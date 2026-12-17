@@ -1,0 +1,60 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getT } from "@/lib/i18n";
+import { db } from "@/lib/db";
+import { deleteRiad } from "@/lib/actions";
+import { invoiceTotalSQL } from "@/lib/queries";
+import RiadForm from "@/components/RiadForm";
+import Badge from "@/components/Badge";
+import PageHeader from "@/components/PageHeader";
+import { ConfirmButton } from "@/components/ClientBits";
+
+export default async function RiadPage({ params }: { params: Promise<{ id: string }> }) {
+  const { t, date, money } = await getT();
+  const id = Number((await params).id);
+  if (!Number.isInteger(id)) notFound();
+  const sql = db();
+  const [riad] = await sql`SELECT * FROM riads WHERE id=${id}`;
+  if (!riad) notFound();
+  const jobs = await sql`SELECT id, title, trade, status, price, scheduled_date::text AS d FROM jobs WHERE riad_id=${id} ORDER BY scheduled_date DESC NULLS FIRST, id DESC`;
+  const invoices = await sql.query(`SELECT id, number, status, issue_date::text AS d, paid_amount, ${invoiceTotalSQL} AS total FROM invoices WHERE riad_id=$1 ORDER BY id DESC`, [id]);
+  const phone = riad.phone?.replace(/\D/g, "");
+  return (
+    <div className="space-y-6">
+      <PageHeader title={riad.name} />
+      {phone && (
+        <div className="flex flex-wrap gap-2">
+          <a href={`tel:+${phone}`} className="btn-ghost">📞 {riad.phone}</a>
+          <a href={`https://wa.me/${phone}`} className="btn-ghost">💬 WhatsApp</a>
+        </div>
+      )}
+      <RiadForm riad={riad} />
+      <section className="card">
+        <div className="mb-3 flex items-center justify-between"><h2 className="font-bold">{t("riad_history")}</h2>
+          <Link href={`/admin/jobs/new?riad=${id}`} className="btn-ghost">+ {t("new_job")}</Link></div>
+        {jobs.length === 0 ? <p className="text-sm text-ink/50">{t("no_jobs")}</p> : (
+          <table className="table"><tbody>
+            {jobs.map((j) => (
+              <tr key={j.id}><td className="whitespace-nowrap">{date(j.d)}</td>
+                <td><Link href={`/admin/jobs/${j.id}`} className="font-semibold hover:text-terra">{j.title}</Link><div className="text-xs text-ink/50">{t("trade_" + j.trade)}</div></td>
+                <td>{money(j.price)}</td><td><Badge kind={j.status}>{t("status_" + j.status)}</Badge></td></tr>
+            ))}
+          </tbody></table>
+        )}
+      </section>
+      <section className="card">
+        <div className="mb-3 flex items-center justify-between"><h2 className="font-bold">{t("nav_invoices")}</h2>
+          <Link href={`/admin/invoices/new?riad=${id}`} className="btn-ghost">+ {t("new_invoice")}</Link></div>
+        {invoices.length === 0 ? <p className="text-sm text-ink/50">{t("no_invoices")}</p> : (
+          <table className="table"><tbody>
+            {invoices.map((i) => (
+              <tr key={i.id}><td><Link href={`/admin/invoices/${i.id}`} className="font-semibold hover:text-terra">{i.number}</Link></td>
+                <td>{date(i.d)}</td><td>{money(i.total)}</td><td><Badge kind={i.status}>{t("inv_" + i.status)}</Badge></td></tr>
+            ))}
+          </tbody></table>
+        )}
+      </section>
+      <form action={deleteRiad}><input type="hidden" name="id" value={id} /><ConfirmButton label={t("delete")} message={t("delete") + " ?"} /></form>
+    </div>
+  );
+}
