@@ -62,4 +62,8 @@ html[dir="rtl"] .font-display { letter-spacing: 0; }
   .no-print { display: none !important; }
   body { background: white; }
   .card { box-shadow: none; border: none; }
+  @page { margin: 10mm; }
+  main { padding: 0 !important; }
+  .invoice-doc { box-shadow: none !important; max-width: none !important; border-radius: 0 !important; }
+  .invoice-doc, .invoice-doc * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

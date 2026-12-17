@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, CircleCheck, Send } from "lucide-react";
+import { ArrowLeft, Check, CircleCheck, Send, Wrench } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/lib/i18n";
@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { brand } from "@/lib/brand";
 import { deleteInvoice, recordPayment, updateInvoiceStatus } from "@/lib/actions";
 import Badge from "@/components/Badge";
+import { LogoMark } from "@/components/Logo";
 import { ConfirmButton, PrintButton } from "@/components/ClientBits";
 
 type Item = { desc: string; qty: number; price: number };
@@ -37,49 +38,101 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
         </form>
       </div>
 
-      <article className="card mx-auto max-w-3xl p-8 sm:p-10">
-        <header className="mb-8 flex flex-wrap items-start justify-between gap-4 border-b-4 border-terra pb-6">
-          <div>
-            <div className="font-display text-2xl font-bold text-terra-dark">{brand.name}</div>
-            <div className="text-sm text-ink/60">Marrakech, Maroc</div>
-            {brand.phone && <div className="text-sm text-ink/60" dir="ltr">{brand.phone}</div>}
-            {brand.email && <div className="text-sm text-ink/60">{brand.email}</div>}
+      <article className="invoice-doc mx-auto max-w-3xl overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-ink/5">
+        <header className="zellige relative flex flex-wrap items-start justify-between gap-6 p-8 text-white sm:p-10">
+          <div className="flex items-center gap-3">
+            <LogoMark className="size-12 text-white/15" />
+            <div>
+              <div className="font-display text-xl font-bold">{brand.name}</div>
+              <div className="text-sm text-white/70">Marrakech, Maroc</div>
+            </div>
           </div>
           <div className="text-end">
-            <div className="text-xl font-bold uppercase tracking-wide">{t("invoice")}</div>
-            <div className="font-mono text-sm">{inv.number}</div>
-            <div className="mt-1"><Badge kind={inv.status}>{t("inv_" + inv.status)}</Badge></div>
+            <div className="font-display text-3xl font-bold uppercase tracking-wider">{t("invoice")}</div>
+            <div className="mt-1 font-mono text-sm text-white/80">{inv.number}</div>
           </div>
         </header>
-        <div className="mb-8 grid gap-6 sm:grid-cols-2">
-          <div>
-            <div className="label">{t("bill_to")}</div>
-            <div className="font-semibold">{inv.riad ?? "—"}</div>
-            {inv.contact_name && <div className="text-sm">{inv.contact_name}</div>}
-            {(inv.address || inv.neighborhood) && <div className="text-sm text-ink/60">{[inv.address, inv.neighborhood].filter(Boolean).join(", ")}</div>}
-            {inv.phone && <div className="text-sm text-ink/60" dir="ltr">{inv.phone}</div>}
+
+        <div className="p-8 sm:p-10">
+          <div className="grid gap-4 sm:grid-cols-[1.4fr_1fr]">
+            <div className="rounded-2xl bg-sand p-5">
+              <div className="text-xs font-semibold uppercase tracking-wider text-terra">{t("bill_to")}</div>
+              <div className="mt-2 font-display text-lg font-bold">{inv.riad ?? "—"}</div>
+              {inv.contact_name && <div className="text-sm">{inv.contact_name}</div>}
+              {(inv.address || inv.neighborhood) && <div dir="auto" className="text-sm text-ink/60">{[inv.address, inv.neighborhood].filter(Boolean).join(", ")}</div>}
+              {inv.phone && <div className="text-sm text-ink/60" dir="ltr">{inv.phone}</div>}
+              {inv.email && <div className="text-sm text-ink/60">{inv.email}</div>}
+            </div>
+            <dl className="grid content-start gap-3 rounded-2xl border border-ink/10 p-5 text-sm">
+              <div className="flex justify-between gap-3"><dt className="text-ink/50">{t("invoice_no")}</dt><dd className="font-mono font-semibold">{inv.number}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-ink/50">{t("issue_date")}</dt><dd className="font-semibold">{date(inv.d)}</dd></div>
+              {inv.due && <div className="flex justify-between gap-3"><dt className="text-ink/50">{t("due_date")}</dt><dd className="font-semibold">{date(inv.due)}</dd></div>}
+              <div className="flex items-center justify-between gap-3"><dt className="text-ink/50">{t("status")}</dt><dd><Badge kind={inv.status}>{t("inv_" + inv.status)}</Badge></dd></div>
+            </dl>
           </div>
-          <div className="text-sm sm:text-end">
-            <div><span className="text-ink/50">{t("issue_date")}:</span> {date(inv.d)}</div>
-            {inv.due && <div><span className="text-ink/50">{t("due_date")}:</span> {date(inv.due)}</div>}
-            {inv.job && <div><span className="text-ink/50">{t("linked_job")}:</span> {inv.job}</div>}
+
+          {inv.job && (
+            <div className="mt-4 flex items-center gap-2 rounded-xl border border-ink/10 px-4 py-3 text-sm">
+              <Wrench className="size-4 text-terra" /><span className="text-ink/50">{t("linked_job")}:</span><span className="font-semibold">{inv.job}</span>
+            </div>
+          )}
+
+          <div className="mt-8 overflow-hidden rounded-2xl border border-ink/10">
+            <table className="w-full text-sm">
+              <thead className="bg-cedar text-white">
+                <tr>
+                  <th className="w-10 px-4 py-3 text-start font-semibold">#</th>
+                  <th className="px-4 py-3 text-start font-semibold">{t("description")}</th>
+                  <th className="px-4 py-3 text-end font-semibold">{t("qty")}</th>
+                  <th className="px-4 py-3 text-end font-semibold">{t("unit_price")}</th>
+                  <th className="px-4 py-3 text-end font-semibold">{t("total")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {items.map((it, i) => (
+                  <tr key={i} className="border-t border-ink/5 even:bg-sand/60">
+                    <td className="px-4 py-3 text-ink/40">{i + 1}</td>
+                    <td dir="auto" className="px-4 py-3 text-start font-medium">{it.desc}</td>
+                    <td className="px-4 py-3 text-end">{it.qty}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-end">{money(it.price)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-end font-semibold">{money(it.qty * it.price)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
+
+          <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
+            <div className="flex-1">
+              {inv.status === "paid" && (
+                <div className="inline-flex -rotate-6 items-center gap-2 rounded-xl border-2 border-terra px-4 py-2 font-display text-lg font-bold uppercase tracking-widest text-terra">
+                  <CircleCheck className="size-5" />{t("inv_paid")}
+                </div>
+              )}
+            </div>
+            <div className="w-full max-w-xs overflow-hidden rounded-2xl border border-ink/10 text-sm">
+              <div className="flex justify-between px-5 py-3"><span className="text-ink/60">{t("total")}</span><span className="font-semibold">{money(total)}</span></div>
+              <div className="flex justify-between border-t border-ink/5 px-5 py-3"><span className="text-ink/60">{t("paid_amount")}</span><span className="font-semibold">{money(inv.paid_amount)}</span></div>
+              <div className="flex justify-between bg-terra px-5 py-4 text-base font-bold text-white"><span>{t("balance")}</span><span>{money(bal)}</span></div>
+            </div>
+          </div>
+
+          {inv.notes && (
+            <div className="mt-8 rounded-2xl bg-sand p-5">
+              <div className="text-xs font-semibold uppercase tracking-wider text-terra">{t("notes")}</div>
+              <p dir="auto" className="mt-2 whitespace-pre-line text-sm text-ink/70">{inv.notes}</p>
+            </div>
+          )}
         </div>
-        <table className="table">
-          <thead><tr><th>{t("description")}</th><th className="text-end">{t("qty")}</th><th className="text-end">{t("unit_price")}</th><th className="text-end">{t("total")}</th></tr></thead>
-          <tbody>
-            {items.map((it, i) => (
-              <tr key={i}><td>{it.desc}</td><td className="text-end">{it.qty}</td><td className="whitespace-nowrap text-end">{money(it.price)}</td><td className="whitespace-nowrap text-end">{money(it.qty * it.price)}</td></tr>
-            ))}
-          </tbody>
-        </table>
-        <div className="ms-auto mt-6 w-full max-w-xs space-y-1 text-sm">
-          <div className="flex justify-between text-base font-bold"><span>{t("total")}</span><span>{money(total)}</span></div>
-          <div className="flex justify-between text-ink/60"><span>{t("paid_amount")}</span><span>{money(inv.paid_amount)}</span></div>
-          <div className="flex justify-between border-t border-sand-dark pt-1 font-semibold"><span>{t("balance")}</span><span>{money(bal)}</span></div>
-        </div>
-        {inv.notes && <p className="mt-8 whitespace-pre-line text-sm text-ink/70">{inv.notes}</p>}
-        <p className="mt-10 text-center text-sm italic text-ink/50">{t("thanks_invoice")}</p>
+
+        <footer className="border-t border-ink/5 px-8 py-6 text-center sm:px-10">
+          <p className="font-display font-semibold text-terra">{t("thanks_invoice")}</p>
+          <p className="mt-1 flex flex-wrap justify-center gap-x-4 text-xs text-ink/50">
+            <span>{brand.name} · Marrakech</span>
+            {brand.phone && <span dir="ltr">{brand.phone}</span>}
+            {brand.email && <span>{brand.email}</span>}
+          </p>
+        </footer>
       </article>
 
       <form action={deleteInvoice} className="no-print"><input type="hidden" name="id" value={inv.id} /><ConfirmButton label={t("delete")} message={t("delete") + " ?"} /></form>
