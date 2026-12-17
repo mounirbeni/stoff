@@ -8,7 +8,7 @@ const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "
 
 export const metadata: Metadata = {
   title: process.env.BRAND_NAME || "Riad Artisans Marrakech",
-  description: "Artisans & technicians for the riads of Marrakech — zellige, tadelakt, cedar wood, plumbing, electricity.",
+  description: "Technical maintenance and repairs in Marrakech — plumbing, electricity, air conditioning — for riads, hotels, houses, villas and businesses. Traditional crafts too.",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

@@ -31,7 +31,7 @@ export function QuoteForm({ t }: { t: Record<string, string> }) {
     <form action={action} className="grid gap-4 sm:grid-cols-2">
       <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <div><label className="label">{t.your_name} *</label><input name="name" required className="input" /></div>
-      <div><label className="label">{t.riad_name}</label><input name="riad" className="input" /></div>
+      <div><label className="label">{t.place_name}</label><input name="riad" className="input" /></div>
       <div><label className="label">{t.phone}</label><input name="phone" type="tel" className="input" /></div>
       <div><label className="label">{t.email}</label><input name="email" type="email" className="input" /></div>
       <div className="sm:col-span-2"><label className="label">{t.message} *</label><textarea name="message" required rows={4} className="input" /></div>
