@@ -168,6 +168,7 @@ const es: Record<BaseKey, string> = {
 
 
 const xen = {
+  trade_photos: "Trade photos (Our trades section)", swipe_hint: "Swipe to see all trades",
   trust1: "Free quote", trust2: "Digital follow-up", trust3: "Medina specialists", float1_t: "Project delivered", float1_d: "Before / after photos", float2_t: "Planned & supervised", cta_band_sub: "Tell us about your project — we visit, quote and plan the work.", see_all: "All trades",
   nav_services: "Services", nav_work: "Our work", nav_about: "About", nav_contact: "Contact", nav_settings: "Site photos",
   before: "Before", after: "After", photos: "Photos", photo_before: "Before photos", photo_after: "After photos", photo_gallery: "Other photos",
@@ -190,6 +191,7 @@ const xen = {
 };
 type ExtraKey = keyof typeof xen;
 const xfr: Record<ExtraKey, string> = {
+  trade_photos: "Photos des métiers (section Nos métiers)", swipe_hint: "Faites glisser pour voir tous les métiers",
   trust1: "Devis gratuit", trust2: "Suivi digital", trust3: "Spécialistes médina", float1_t: "Projet livré", float1_d: "Photos avant / après", float2_t: "Planifié & encadré", cta_band_sub: "Parlez-nous de votre projet — nous visitons, chiffrons et planifions les travaux.", see_all: "Tous les métiers",
   nav_services: "Services", nav_work: "Réalisations", nav_about: "À propos", nav_contact: "Contact", nav_settings: "Photos du site",
   before: "Avant", after: "Après", photos: "Photos", photo_before: "Photos avant", photo_after: "Photos après", photo_gallery: "Autres photos",
@@ -211,6 +213,7 @@ const xfr: Record<ExtraKey, string> = {
   trade_ac_d: "Installation et entretien de climatiseurs.", trade_general_d: "Maintenance préventive et interventions.",
 };
 const xar: Record<ExtraKey, string> = {
+  trade_photos: "صور الحِرف (قسم حِرفنا)", swipe_hint: "اسحب لرؤية كل الحِرف",
   trust1: "عرض سعر مجاني", trust2: "متابعة رقمية", trust3: "مختصون في المدينة العتيقة", float1_t: "مشروع منجز", float1_d: "صور قبل / بعد", float2_t: "مبرمج ومؤطَّر", cta_band_sub: "حدّثنا عن مشروعك — نعاين، نقدّم عرض السعر، ونبرمج الأشغال.", see_all: "كل الحِرف",
   nav_services: "الخدمات", nav_work: "أعمالنا", nav_about: "من نحن", nav_contact: "اتصل بنا", nav_settings: "صور الموقع",
   before: "قبل", after: "بعد", photos: "الصور", photo_before: "صور قبل", photo_after: "صور بعد", photo_gallery: "صور أخرى",
@@ -232,6 +235,7 @@ const xar: Record<ExtraKey, string> = {
   trade_ac_d: "تركيب وصيانة المكيفات.", trade_general_d: "صيانة وقائية وتدخلات.",
 };
 const xes: Record<ExtraKey, string> = {
+  trade_photos: "Fotos de los oficios (sección Nuestros oficios)", swipe_hint: "Deslice para ver todos los oficios",
   trust1: "Presupuesto gratis", trust2: "Seguimiento digital", trust3: "Especialistas en la medina", float1_t: "Proyecto entregado", float1_d: "Fotos antes / después", float2_t: "Planificado y supervisado", cta_band_sub: "Cuéntenos su proyecto: visitamos, presupuestamos y planificamos la obra.", see_all: "Todos los oficios",
   nav_services: "Servicios", nav_work: "Trabajos", nav_about: "Nosotros", nav_contact: "Contacto", nav_settings: "Fotos del sitio",
   before: "Antes", after: "Después", photos: "Fotos", photo_before: "Fotos antes", photo_after: "Fotos después", photo_gallery: "Otras fotos",

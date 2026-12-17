@@ -213,7 +213,7 @@ export async function requestToRiad(f: FormData) {
 }
 
 /* ---------- photos ---------- */
-const PHOTO_KINDS = ["before", "after", "gallery", "hero", "about"] as const;
+const PHOTO_KINDS = ["before", "after", "gallery", "hero", "about", ...TRADES.map((x) => `trade_${x}` as const)] as const;
 export async function uploadPhoto(f: FormData) {
   await requireAuth();
   const file = f.get("file");
@@ -222,7 +222,7 @@ export async function uploadPhoto(f: FormData) {
   const kind = oneOf(str(f, "kind"), PHOTO_KINDS, "gallery");
   const job = intOrNull(f, "job_id");
   const b64 = Buffer.from(await file.arrayBuffer()).toString("base64");
-  if (kind === "hero" || kind === "about") await db()`DELETE FROM photos WHERE kind=${kind} AND job_id IS NULL`;
+  if (!job && !["before", "after", "gallery"].includes(kind)) await db()`DELETE FROM photos WHERE kind=${kind} AND job_id IS NULL`;
   await db()`INSERT INTO photos (job_id, kind, mime, data) VALUES (${job}, ${kind}, ${mime}, decode(${b64}, 'base64'))`;
   revalidatePath("/", "layout");
   return { ok: true };

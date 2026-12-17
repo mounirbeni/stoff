@@ -25,13 +25,13 @@ export default async function Home() {
         (SELECT id FROM photos WHERE job_id=j.id AND kind='gallery' ORDER BY id LIMIT 1) AS gallery_id
       FROM jobs j LEFT JOIN riads r ON r.id = j.riad_id
       WHERE j.is_public AND j.status = 'done' ORDER BY j.scheduled_date DESC NULLS LAST, j.id DESC LIMIT 6`;
-    site = await db()`SELECT id, kind FROM photos WHERE job_id IS NULL AND kind IN ('hero','about')`;
+    site = await db()`SELECT id, kind FROM photos WHERE job_id IS NULL AND (kind IN ('hero','about') OR kind LIKE 'trade\\_%')`;
   } catch { /* database not configured yet */ }
   const hero = site.find((p) => p.kind === "hero")?.id;
   const about = site.find((p) => p.kind === "about")?.id;
+  const tradePhotos = new Map<string, number>(site.filter((p) => p.kind.startsWith("trade_")).map((p) => [p.kind.slice(6), p.id]));
   const phoneDigits = brand.phone.replace(/\D/g, "");
   const nav = [["#services", "nav_services"], ["#about", "nav_about"], ["#work", "nav_work"], ["#contact", "nav_contact"]];
-  const [featured, ...others] = ["zellige", ...TRADES.filter((x) => x !== "zellige")];
 
   return (
     <div className="overflow-x-clip bg-white text-ink">
@@ -113,30 +113,34 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Services bento */}
-      <section id="services" className="scroll-mt-24 px-4 py-24">
-        <div className="mx-auto max-w-6xl">
+      {/* Services: photo cards (carousel on mobile, grid on desktop) */}
+      <section id="services" className="scroll-mt-24 py-24">
+        <div className="mx-auto max-w-6xl px-4">
           <Heading kicker={t("nav_services")} title={t("services_title")} sub={t("services_sub")} />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="mesh grid-lines relative flex min-h-80 flex-col justify-between overflow-hidden rounded-3xl p-7 text-white sm:col-span-2 lg:row-span-2">
-              <span className="flex size-14 items-center justify-center rounded-2xl bg-white/15 backdrop-blur"><TradeIcon trade={featured} className="size-7" /></span>
-              <div>
-                <h3 className="font-display text-3xl font-bold">{t("trade_" + featured)}</h3>
-                <p className="mt-3 max-w-sm text-white/75">{t(`trade_${featured}_d`)}</p>
-                <a href="#contact" className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-terra transition hover:bg-sand">
-                  {t("cta_quote")}<ArrowRight className="size-4 rtl:-scale-x-100" />
-                </a>
-              </div>
-            </div>
-            {others.map((tr, i) => (
-              <div key={tr} className={`group rounded-3xl border border-ink/5 bg-sand/60 p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:shadow-ink/5 ${i === others.length - 1 ? "sm:col-span-2 lg:col-span-4 lg:flex lg:items-center lg:gap-5" : ""}`}>
-                <span className="flex size-12 items-center justify-center rounded-2xl bg-white text-terra shadow-sm transition group-hover:bg-terra group-hover:text-white"><TradeIcon trade={tr} className="size-6" /></span>
-                <div className={i === others.length - 1 ? "lg:mt-0 lg:[&>h3]:mt-0" : ""}><h3 className="mt-5 font-bold">{t("trade_" + tr)}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink/55">{t(`trade_${tr}_d`)}</p></div>
-              </div>
-            ))}
-          </div>
         </div>
+        <div className="no-scrollbar mx-auto mt-12 flex max-w-6xl snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 lg:grid lg:grid-cols-5 lg:overflow-visible">
+          {TRADES.map((tr) => {
+            const img = tradePhotos.get(tr);
+            return (
+              <article key={tr} className="group relative isolate flex aspect-[3/4] w-[78%] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl p-5 text-white sm:w-[45%] lg:w-auto">
+                {img ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={`/photo/${img}`} alt={t("trade_" + tr)} className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                ) : <div className="mesh grid-lines absolute inset-0 -z-20" />}
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/25 to-black/0" />
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-md"><TradeIcon trade={tr} className="size-6" /></span>
+                <div>
+                  <h3 className="font-display text-xl font-bold leading-tight">{t("trade_" + tr)}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/80">{t(`trade_${tr}_d`)}</p>
+                  <a href="#contact" className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-terra transition hover:bg-sand">
+                    {t("cta_quote")}<ArrowRight className="size-4 rtl:-scale-x-100" />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <p className="mt-4 text-center text-xs text-ink/40 lg:hidden">{t("swipe_hint")}</p>
       </section>
 
       {/* About + stats bento */}

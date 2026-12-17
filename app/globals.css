@@ -20,6 +20,9 @@ html[dir="rtl"] .font-display { font-family: var(--font-arabic), sans-serif; }
 .font-display { letter-spacing: -0.025em; }
 html[dir="rtl"] .font-display { letter-spacing: 0; }
 
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 .mesh {
