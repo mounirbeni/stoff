@@ -46,9 +46,9 @@ const en = {
   your_name: "Your name", riad_name: "Riad name", message: "Your need", send: "Send request",
   sent_ok: "Thank you! Your request has been received. We will contact you shortly.", admin_area: "Leader area", rights: "All rights reserved.",
 };
-export type DictKey = keyof typeof en;
+type BaseKey = keyof typeof en;
 
-const fr: Record<DictKey, string> = {
+const fr: Record<BaseKey, string> = {
   nav_dashboard: "Tableau de bord", nav_jobs: "Chantiers", nav_riads: "Riads & clients", nav_invoices: "Factures",
   nav_schedule: "Planning", nav_team: "Équipe", nav_requests: "Demandes", nav_site: "Site public",
   logout: "Déconnexion", login: "Espace chef d'équipe", password: "Mot de passe", sign_in: "Se connecter", wrong_password: "Mot de passe incorrect",
@@ -87,7 +87,7 @@ const fr: Record<DictKey, string> = {
   sent_ok: "Merci ! Votre demande a bien été reçue. Nous vous contactons très vite.", admin_area: "Espace chef", rights: "Tous droits réservés.",
 };
 
-const ar: Record<DictKey, string> = {
+const ar: Record<BaseKey, string> = {
   nav_dashboard: "لوحة القيادة", nav_jobs: "الأشغال", nav_riads: "الرياضات والعملاء", nav_invoices: "الفواتير",
   nav_schedule: "الجدول", nav_team: "الفريق", nav_requests: "الطلبات", nav_site: "الموقع العام",
   logout: "خروج", login: "دخول القائد", password: "كلمة المرور", sign_in: "دخول", wrong_password: "كلمة المرور غير صحيحة",
@@ -126,7 +126,7 @@ const ar: Record<DictKey, string> = {
   sent_ok: "شكرًا! تم استلام طلبك وسنتواصل معك قريبًا.", admin_area: "فضاء القائد", rights: "جميع الحقوق محفوظة.",
 };
 
-const es: Record<DictKey, string> = {
+const es: Record<BaseKey, string> = {
   nav_dashboard: "Panel", nav_jobs: "Trabajos", nav_riads: "Riads y clientes", nav_invoices: "Facturas",
   nav_schedule: "Agenda", nav_team: "Equipo", nav_requests: "Solicitudes", nav_site: "Sitio público",
   logout: "Cerrar sesión", login: "Acceso del jefe", password: "Contraseña", sign_in: "Entrar", wrong_password: "Contraseña incorrecta",
@@ -165,4 +165,90 @@ const es: Record<DictKey, string> = {
   sent_ok: "¡Gracias! Hemos recibido su solicitud. Le contactaremos pronto.", admin_area: "Área del jefe", rights: "Todos los derechos reservados.",
 };
 
-export const DICTS: Record<Locale, Record<DictKey, string>> = { en, fr, ar, es };
+
+
+const xen = {
+  nav_services: "Services", nav_work: "Our work", nav_about: "About", nav_contact: "Contact", nav_settings: "Site photos",
+  before: "Before", after: "After", photos: "Photos", photo_before: "Before photos", photo_after: "After photos", photo_gallery: "Other photos",
+  upload: "Add photo", uploading: "Uploading…", photos_hint: "Photos of jobs marked public appear in the portfolio on the public site.", no_photos: "No photos yet.",
+  settings_title: "Site photos", hero_photo: "Main banner photo", about_photo: "About section photo", site_photos_hint: "Use wide, bright photos of your best work. They are resized automatically.",
+  stat1_v: "10", stat1_l: "specialised trades", stat2_v: "1", stat2_l: "single point of contact", stat3_v: "100%", stat3_l: "digital quotes & invoices", stat4_v: "Medina", stat4_l: "& all of Marrakech",
+  about_kicker: "About us", about_title: "A team of craftsmen, organised like a modern company",
+  about_text: "We bring together master artisans and qualified technicians who work exclusively in riads and traditional houses. Each project is planned, assigned to the right specialist, followed up and documented — so owners and managers always know where things stand.",
+  process_title: "How we work", step1_t: "Request", step1_d: "Tell us what you need by form, phone or WhatsApp.",
+  step2_t: "Visit & quote", step2_d: "We inspect on site and send a clear written quote.",
+  step3_t: "Scheduled work", step3_d: "The right specialists are scheduled and supervised.",
+  step4_t: "Handover & invoice", step4_d: "Clean handover, photos and a digital invoice.",
+  services_sub: "Every trade a riad needs, under one organised team.", portfolio_sub: "A selection of recent projects in Marrakech riads.",
+  contact_title: "Let's talk about your riad", contact_sub: "Free quote, quick reply.", call_us: "Call us", whatsapp: "WhatsApp", write_us: "Email", location: "Area", location_v: "Marrakech — Medina, Mouassine, Kasbah, Gueliz…",
+  trade_plumbing_d: "Leaks, water heaters, fountains and drainage.", trade_electricity_d: "Installations, lighting and compliance.",
+  trade_zellige_d: "Laying and restoring traditional zellige.", trade_tadelakt_d: "Bathrooms, hammams and polished walls.",
+  trade_carpentry_d: "Doors, ceilings and carved cedar work.", trade_painting_d: "Lime paint, finishes and decoration.",
+  trade_masonry_d: "Repairs, carved plaster and structure.", trade_ironwork_d: "Railings, grilles and decorative iron.",
+  trade_ac_d: "Installation and servicing of AC units.", trade_general_d: "Preventive and on-call maintenance.",
+};
+type ExtraKey = keyof typeof xen;
+const xfr: Record<ExtraKey, string> = {
+  nav_services: "Services", nav_work: "Réalisations", nav_about: "À propos", nav_contact: "Contact", nav_settings: "Photos du site",
+  before: "Avant", after: "Après", photos: "Photos", photo_before: "Photos avant", photo_after: "Photos après", photo_gallery: "Autres photos",
+  upload: "Ajouter une photo", uploading: "Envoi…", photos_hint: "Les photos des chantiers publics apparaissent dans les réalisations du site.", no_photos: "Aucune photo.",
+  settings_title: "Photos du site", hero_photo: "Photo de la bannière principale", about_photo: "Photo de la section À propos", site_photos_hint: "Utilisez des photos larges et lumineuses de vos plus beaux travaux. Elles sont redimensionnées automatiquement.",
+  stat1_v: "10", stat1_l: "métiers spécialisés", stat2_v: "1", stat2_l: "interlocuteur unique", stat3_v: "100%", stat3_l: "devis & factures numériques", stat4_v: "Médina", stat4_l: "& tout Marrakech",
+  about_kicker: "Qui sommes-nous", about_title: "Une équipe d'artisans, organisée comme une entreprise moderne",
+  about_text: "Nous réunissons des maîtres artisans et des techniciens qualifiés qui travaillent exclusivement dans les riads et maisons traditionnelles. Chaque projet est planifié, confié au bon spécialiste, suivi et documenté — pour que propriétaires et gérants sachent toujours où en sont les travaux.",
+  process_title: "Notre méthode", step1_t: "Demande", step1_d: "Décrivez votre besoin par formulaire, téléphone ou WhatsApp.",
+  step2_t: "Visite & devis", step2_d: "Nous passons sur place et envoyons un devis écrit clair.",
+  step3_t: "Travaux planifiés", step3_d: "Les bons spécialistes sont planifiés et encadrés.",
+  step4_t: "Livraison & facture", step4_d: "Réception propre, photos et facture numérique.",
+  services_sub: "Tous les métiers dont un riad a besoin, avec une seule équipe organisée.", portfolio_sub: "Une sélection de projets récents dans les riads de Marrakech.",
+  contact_title: "Parlons de votre riad", contact_sub: "Devis gratuit, réponse rapide.", call_us: "Appelez-nous", whatsapp: "WhatsApp", write_us: "E-mail", location: "Zone", location_v: "Marrakech — Médina, Mouassine, Kasbah, Guéliz…",
+  trade_plumbing_d: "Fuites, chauffe-eau, fontaines et évacuations.", trade_electricity_d: "Installations, éclairage et mise aux normes.",
+  trade_zellige_d: "Pose et restauration de zellige traditionnel.", trade_tadelakt_d: "Salles de bain, hammams et murs polis.",
+  trade_carpentry_d: "Portes, plafonds et bois de cèdre sculpté.", trade_painting_d: "Peinture à la chaux, finitions et décoration.",
+  trade_masonry_d: "Réparations, plâtre sculpté et gros œuvre.", trade_ironwork_d: "Garde-corps, grilles et fer forgé décoratif.",
+  trade_ac_d: "Installation et entretien de climatiseurs.", trade_general_d: "Maintenance préventive et interventions.",
+};
+const xar: Record<ExtraKey, string> = {
+  nav_services: "الخدمات", nav_work: "أعمالنا", nav_about: "من نحن", nav_contact: "اتصل بنا", nav_settings: "صور الموقع",
+  before: "قبل", after: "بعد", photos: "الصور", photo_before: "صور قبل", photo_after: "صور بعد", photo_gallery: "صور أخرى",
+  upload: "إضافة صورة", uploading: "جارٍ الرفع…", photos_hint: "صور الأشغال المعروضة للعموم تظهر في معرض الأعمال على الموقع.", no_photos: "لا توجد صور.",
+  settings_title: "صور الموقع", hero_photo: "صورة اللافتة الرئيسية", about_photo: "صورة قسم من نحن", site_photos_hint: "استعمل صورًا عريضة ومضيئة لأجمل أعمالكم. يتم تصغيرها تلقائيًا.",
+  stat1_v: "10", stat1_l: "حِرف متخصصة", stat2_v: "1", stat2_l: "محاور واحد", stat3_v: "100%", stat3_l: "عروض وفواتير رقمية", stat4_v: "المدينة", stat4_l: "وكل مراكش",
+  about_kicker: "من نحن", about_title: "فريق من الحرفيين، منظّم كشركة حديثة",
+  about_text: "نجمع معلّمين حرفيين وتقنيين مؤهلين يعملون حصريًا في الرياضات والدور التقليدية. كل مشروع يُبرمج ويُسند إلى المختص المناسب ويُتابع ويُوثّق — حتى يعرف الملاك والمسيّرون دائمًا أين وصلت الأشغال.",
+  process_title: "طريقة عملنا", step1_t: "الطلب", step1_d: "أخبرنا باحتياجك عبر النموذج أو الهاتف أو واتساب.",
+  step2_t: "المعاينة والعرض", step2_d: "نعاين في عين المكان ونرسل عرض سعر مكتوبًا وواضحًا.",
+  step3_t: "أشغال مبرمجة", step3_d: "يُبرمج المختصون المناسبون ويُؤطَّرون.",
+  step4_t: "التسليم والفاتورة", step4_d: "تسليم نظيف، صور، وفاتورة رقمية.",
+  services_sub: "كل الحِرف التي يحتاجها الرياض، مع فريق واحد منظّم.", portfolio_sub: "مختارات من مشاريع حديثة في رياضات مراكش.",
+  contact_title: "لنتحدث عن رياضك", contact_sub: "عرض سعر مجاني وردّ سريع.", call_us: "اتصل بنا", whatsapp: "واتساب", write_us: "البريد", location: "المنطقة", location_v: "مراكش — المدينة القديمة، المواسين، القصبة، جيليز…",
+  trade_plumbing_d: "التسربات، سخانات الماء، النافورات والصرف.", trade_electricity_d: "التركيبات، الإنارة والمطابقة للمعايير.",
+  trade_zellige_d: "تركيب وترميم الزليج التقليدي.", trade_tadelakt_d: "الحمامات والجدران المصقولة.",
+  trade_carpentry_d: "الأبواب والسقوف وخشب الأرز المنقوش.", trade_painting_d: "صباغة الجير، التشطيبات والديكور.",
+  trade_masonry_d: "الإصلاحات، الجبس المنقوش والبناء.", trade_ironwork_d: "الدرابزين، الشبابيك والحديد المطروق.",
+  trade_ac_d: "تركيب وصيانة المكيفات.", trade_general_d: "صيانة وقائية وتدخلات.",
+};
+const xes: Record<ExtraKey, string> = {
+  nav_services: "Servicios", nav_work: "Trabajos", nav_about: "Nosotros", nav_contact: "Contacto", nav_settings: "Fotos del sitio",
+  before: "Antes", after: "Después", photos: "Fotos", photo_before: "Fotos antes", photo_after: "Fotos después", photo_gallery: "Otras fotos",
+  upload: "Añadir foto", uploading: "Subiendo…", photos_hint: "Las fotos de los trabajos públicos aparecen en el portafolio del sitio.", no_photos: "Sin fotos.",
+  settings_title: "Fotos del sitio", hero_photo: "Foto del banner principal", about_photo: "Foto de la sección Nosotros", site_photos_hint: "Use fotos amplias y luminosas de sus mejores trabajos. Se redimensionan automáticamente.",
+  stat1_v: "10", stat1_l: "oficios especializados", stat2_v: "1", stat2_l: "interlocutor único", stat3_v: "100%", stat3_l: "presupuestos y facturas digitales", stat4_v: "Medina", stat4_l: "y todo Marrakech",
+  about_kicker: "Quiénes somos", about_title: "Un equipo de artesanos, organizado como una empresa moderna",
+  about_text: "Reunimos maestros artesanos y técnicos cualificados que trabajan exclusivamente en riads y casas tradicionales. Cada proyecto se planifica, se asigna al especialista adecuado, se supervisa y se documenta, para que propietarios y gerentes sepan siempre en qué punto están las obras.",
+  process_title: "Cómo trabajamos", step1_t: "Solicitud", step1_d: "Cuéntenos su necesidad por formulario, teléfono o WhatsApp.",
+  step2_t: "Visita y presupuesto", step2_d: "Inspeccionamos in situ y enviamos un presupuesto claro por escrito.",
+  step3_t: "Obra planificada", step3_d: "Los especialistas adecuados se planifican y supervisan.",
+  step4_t: "Entrega y factura", step4_d: "Entrega limpia, fotos y factura digital.",
+  services_sub: "Todos los oficios que necesita un riad, con un solo equipo organizado.", portfolio_sub: "Una selección de proyectos recientes en riads de Marrakech.",
+  contact_title: "Hablemos de su riad", contact_sub: "Presupuesto gratuito, respuesta rápida.", call_us: "Llámenos", whatsapp: "WhatsApp", write_us: "Correo", location: "Zona", location_v: "Marrakech — Medina, Mouassine, Kasbah, Gueliz…",
+  trade_plumbing_d: "Fugas, calentadores, fuentes y desagües.", trade_electricity_d: "Instalaciones, iluminación y normativa.",
+  trade_zellige_d: "Colocación y restauración de zellige tradicional.", trade_tadelakt_d: "Baños, hammams y paredes pulidas.",
+  trade_carpentry_d: "Puertas, techos y cedro tallado.", trade_painting_d: "Pintura a la cal, acabados y decoración.",
+  trade_masonry_d: "Reparaciones, yeso tallado y estructura.", trade_ironwork_d: "Barandillas, rejas y forja decorativa.",
+  trade_ac_d: "Instalación y mantenimiento de aire acondicionado.", trade_general_d: "Mantenimiento preventivo y urgencias.",
+};
+export type DictKey = BaseKey | ExtraKey;
+export const DICTS: Record<Locale, Record<DictKey, string>> = {
+  en: { ...en, ...xen }, fr: { ...fr, ...xfr }, ar: { ...ar, ...xar }, es: { ...es, ...xes },
+};

@@ -1,3 +1,4 @@
+import { ArrowLeft, Check, CircleCheck, Send } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/lib/i18n";
@@ -22,17 +23,17 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
   return (
     <div className="space-y-4">
       <div className="no-print flex flex-wrap items-center gap-2">
-        <Link href="/admin/invoices" className="btn-ghost">← {t("back")}</Link>
+        <Link href="/admin/invoices" className="btn-ghost"><ArrowLeft className="size-4 rtl:rotate-180" />{t("back")}</Link>
         <PrintButton label={t("print")} />
         <form action={updateInvoiceStatus} className="flex gap-2">
           <input type="hidden" name="id" value={inv.id} />
-          {inv.status === "draft" && <button name="status" value="sent" className="btn-ghost">✉️ {t("mark_sent")}</button>}
-          {inv.status !== "paid" && <button name="status" value="paid" className="btn-ghost">✅ {t("mark_paid")}</button>}
+          {inv.status === "draft" && <button name="status" value="sent" className="btn-ghost"><Send className="size-4" />{t("mark_sent")}</button>}
+          {inv.status !== "paid" && <button name="status" value="paid" className="btn-ghost"><CircleCheck className="size-4" />{t("mark_paid")}</button>}
         </form>
         <form key={String(inv.paid_amount)} action={recordPayment} className="flex items-center gap-2">
           <input type="hidden" name="id" value={inv.id} />
           <input name="paid_amount" defaultValue={Number(inv.paid_amount)} inputMode="decimal" className="input !w-28" aria-label={t("paid_amount")} />
-          <button className="btn-ghost whitespace-nowrap">{t("paid_amount")} ✓</button>
+          <button className="btn-ghost whitespace-nowrap"><Check className="size-4" />{t("paid_amount")}</button>
         </form>
       </div>
 

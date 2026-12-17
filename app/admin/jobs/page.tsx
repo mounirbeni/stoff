@@ -1,3 +1,4 @@
+import { Check, Play } from "lucide-react";
 import Link from "next/link";
 import { getT } from "@/lib/i18n";
 import { db } from "@/lib/db";
@@ -43,8 +44,8 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<{ s
                     <form action={setJobStatus} className="flex items-center gap-1">
                       <input type="hidden" name="id" value={j.id} />
                       <Badge kind={j.status}>{t("status_" + j.status)}</Badge>
-                      {j.status === "pending" && <button name="status" value="in_progress" className="btn-ghost px-2 py-0.5 text-xs">▶</button>}
-                      {j.status === "in_progress" && <button name="status" value="done" className="btn-ghost px-2 py-0.5 text-xs">✓</button>}
+                      {j.status === "pending" && <button name="status" value="in_progress" className="btn-ghost px-2 py-0.5 text-xs" aria-label="start"><Play className="size-3" /></button>}
+                      {j.status === "in_progress" && <button name="status" value="done" className="btn-ghost px-2 py-0.5 text-xs" aria-label="done"><Check className="size-3" /></button>}
                     </form>
                   </td>
                 </tr>

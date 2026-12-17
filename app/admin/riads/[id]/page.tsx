@@ -1,3 +1,4 @@
+import { MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/lib/i18n";
@@ -24,8 +25,8 @@ export default async function RiadPage({ params }: { params: Promise<{ id: strin
       <PageHeader title={riad.name} />
       {phone && (
         <div className="flex flex-wrap gap-2">
-          <a href={`tel:+${phone}`} className="btn-ghost">📞 {riad.phone}</a>
-          <a href={`https://wa.me/${phone}`} className="btn-ghost">💬 WhatsApp</a>
+          <a href={`tel:+${phone}`} className="btn-ghost"><Phone className="size-4" />{riad.phone}</a>
+          <a href={`https://wa.me/${phone}`} className="btn-ghost"><MessageCircle className="size-4" />WhatsApp</a>
         </div>
       )}
       <RiadForm riad={riad} />

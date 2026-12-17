@@ -1,0 +1,28 @@
+import { getT } from "@/lib/i18n";
+import { db } from "@/lib/db";
+import PhotoUploader from "@/components/PhotoUploader";
+import PhotoGrid from "@/components/PhotoGrid";
+
+export default async function Settings() {
+  const { t } = await getT();
+  const photos = await db()`SELECT id, kind FROM photos WHERE job_id IS NULL AND kind IN ('hero','about')`;
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="font-display text-2xl font-bold">{t("settings_title")}</h1>
+        <p className="mt-1 text-sm text-ink/60">{t("site_photos_hint")}</p>
+      </div>
+      <div className="grid gap-6 lg:grid-cols-2">
+        {(["hero", "about"] as const).map((k) => (
+          <section key={k} className="card space-y-4">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="font-bold">{t(k === "hero" ? "hero_photo" : "about_photo")}</h2>
+              <PhotoUploader kind={k} multiple={false} label={t("upload")} busyLabel={t("uploading")} />
+            </div>
+            <PhotoGrid tall photos={photos.filter((p) => p.kind === k)} empty={t("no_photos")} />
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}

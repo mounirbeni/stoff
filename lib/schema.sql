@@ -61,3 +61,12 @@ CREATE TABLE IF NOT EXISTS requests (
   status TEXT NOT NULL DEFAULT 'new',
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS photos (
+  id SERIAL PRIMARY KEY,
+  job_id INT REFERENCES jobs(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL DEFAULT 'gallery',
+  mime TEXT NOT NULL DEFAULT 'image/jpeg',
+  data BYTEA NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS photos_job_idx ON photos(job_id);

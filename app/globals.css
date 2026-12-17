@@ -8,11 +8,13 @@
   --color-sand: #f7f1e7;
   --color-sand-dark: #ebe0cd;
   --color-ink: #2a211c;
-  --font-sans: "Inter", "Segoe UI", "Noto Sans Arabic", system-ui, sans-serif;
-  --font-display: "Georgia", "Noto Naskh Arabic", serif;
+  --font-sans: var(--font-inter), var(--font-arabic), system-ui, sans-serif;
+  --font-display: var(--font-playfair), var(--font-arabic), Georgia, serif;
 }
 
 body { background: var(--color-sand); color: var(--color-ink); }
+html[dir="rtl"] body { font-family: var(--font-arabic), var(--font-inter), system-ui, sans-serif; }
+html[dir="rtl"] .font-display { font-family: var(--font-arabic), serif; font-weight: 700; }
 
 .zellige {
   background-color: var(--color-cedar);

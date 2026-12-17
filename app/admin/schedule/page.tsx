@@ -1,3 +1,4 @@
+import { Hammer } from "lucide-react";
 import Link from "next/link";
 import { getT } from "@/lib/i18n";
 import { db } from "@/lib/db";
@@ -65,7 +66,7 @@ export default async function Schedule({ searchParams }: { searchParams: Promise
               <li key={m.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                 <div>
                   <span className="font-semibold">{m.name}</span> <span className="text-xs text-ink/50">{t("trade_" + m.trade)}</span>
-                  {busy.has(m.id) && <span className="ms-2 text-xs">🛠️</span>}
+                  {busy.has(m.id) && <Hammer className="ms-2 inline size-3.5 text-terra" />}
                 </div>
                 <form action={setAttendance} className="flex gap-1">
                   <input type="hidden" name="member_id" value={m.id} /><input type="hidden" name="day" value={day} />

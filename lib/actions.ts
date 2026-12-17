@@ -211,3 +211,25 @@ export async function requestToRiad(f: FormData) {
   revalidatePath("/admin", "layout");
   redirect(`/admin/riads/${r[0].id}`);
 }
+
+/* ---------- photos ---------- */
+const PHOTO_KINDS = ["before", "after", "gallery", "hero", "about"] as const;
+export async function uploadPhoto(f: FormData) {
+  await requireAuth();
+  const file = f.get("file");
+  if (!(file instanceof Blob) || file.size === 0 || file.size > 3_500_000) return { ok: false };
+  const mime = ["image/jpeg", "image/png", "image/webp"].includes(file.type) ? file.type : "image/jpeg";
+  const kind = oneOf(str(f, "kind"), PHOTO_KINDS, "gallery");
+  const job = intOrNull(f, "job_id");
+  const b64 = Buffer.from(await file.arrayBuffer()).toString("base64");
+  if (kind === "hero" || kind === "about") await db()`DELETE FROM photos WHERE kind=${kind} AND job_id IS NULL`;
+  await db()`INSERT INTO photos (job_id, kind, mime, data) VALUES (${job}, ${kind}, ${mime}, decode(${b64}, 'base64'))`;
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+export async function deletePhoto(f: FormData) {
+  await requireAuth();
+  const id = intOrNull(f, "id");
+  if (id) await db()`DELETE FROM photos WHERE id=${id}`;
+  revalidatePath("/", "layout");
+}

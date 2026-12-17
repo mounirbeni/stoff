@@ -1,3 +1,4 @@
+import { Building2, Check, Mail, MessageCircle } from "lucide-react";
 import { getT } from "@/lib/i18n";
 import { db } from "@/lib/db";
 import { markRequest, requestToRiad } from "@/lib/actions";
@@ -22,11 +23,11 @@ export default async function Requests() {
             </div>
             <p className="mt-3 whitespace-pre-line text-sm">{r.message}</p>
             <div className="mt-4 flex flex-wrap gap-2">
-              {phone && <a href={`https://wa.me/${phone}`} className="btn-ghost">💬 WhatsApp</a>}
-              {r.email && <a href={`mailto:${r.email}`} className="btn-ghost">✉️ {t("email")}</a>}
+              {phone && <a href={`https://wa.me/${phone}`} className="btn-ghost"><MessageCircle className="size-4" />WhatsApp</a>}
+              {r.email && <a href={`mailto:${r.email}`} className="btn-ghost"><Mail className="size-4" />{t("email")}</a>}
               {r.status === "new" && (<>
-                <form action={requestToRiad}><input type="hidden" name="id" value={r.id} /><button className="btn-ghost">🏛️ {t("create_riad")}</button></form>
-                <form action={markRequest}><input type="hidden" name="id" value={r.id} /><button className="btn-ghost">✓ {t("mark_handled")}</button></form>
+                <form action={requestToRiad}><input type="hidden" name="id" value={r.id} /><button className="btn-ghost"><Building2 className="size-4" />{t("create_riad")}</button></form>
+                <form action={markRequest}><input type="hidden" name="id" value={r.id} /><button className="btn-ghost"><Check className="size-4" />{t("mark_handled")}</button></form>
               </>)}
             </div>
           </div>
