@@ -34,17 +34,17 @@ export default async function Home() {
   return (
     <div className="bg-white">
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-cedar/95 text-white backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-sand-dark bg-white/95 text-ink backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5">
           <a href="#top" className="flex items-center gap-3">
             <LogoMark className="size-9 text-terra" />
             <span className="font-display text-lg font-semibold tracking-wide">{brand.name}</span>
           </a>
-          <nav className="hidden items-center gap-7 text-sm font-medium text-white/80 lg:flex">
-            {nav.map(([href, k]) => <a key={href} href={href} className="transition hover:text-white">{t(k)}</a>)}
+          <nav className="hidden items-center gap-7 text-sm font-medium text-ink/70 lg:flex">
+            {nav.map(([href, k]) => <a key={href} href={href} className="transition hover:text-terra">{t(k)}</a>)}
           </nav>
           <div className="flex items-center gap-3">
-            <LangSwitcher current={locale} light />
+            <LangSwitcher current={locale} />
             <a href="#contact" className="btn hidden sm:inline-flex">{t("cta_quote")}</a>
           </div>
         </div>
@@ -56,15 +56,15 @@ export default async function Home() {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={`/photo/${hero}`} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
         ) : <div className="zellige absolute inset-0 -z-20" />}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/85 via-ink/60 to-ink/20 rtl:bg-gradient-to-l" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-cedar/95 via-cedar/70 to-cedar/20 rtl:bg-gradient-to-l" />
         <div className="mx-auto w-full max-w-7xl px-5 py-24">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-amber-100">
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-white">
             <MapPin className="size-3.5" />{t("hero_kicker")}
           </p>
           <h1 className="font-display max-w-3xl text-4xl font-semibold leading-[1.1] sm:text-6xl">{t("hero_title")}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80">{t("hero_sub")}</p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <a href="#contact" className="btn px-7 py-3.5 text-base">{t("cta_quote")}<ArrowRight className="size-4 rtl:rotate-180" /></a>
+            <a href="#contact" className="inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 text-base font-semibold text-terra shadow-sm transition hover:bg-sand">{t("cta_quote")}<ArrowRight className="size-4 rtl:rotate-180" /></a>
             <a href="#work" className="inline-flex items-center gap-2 rounded-lg border border-white/40 px-7 py-3.5 font-semibold transition hover:bg-white/10">{t("cta_work")}</a>
           </div>
         </div>
@@ -109,7 +109,7 @@ export default async function Home() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={`/photo/${about}`} alt="" className="h-full w-full object-cover" />
               ) : (
-                <div className="zellige flex h-full items-center justify-center"><LogoMark className="size-24 text-terra" /></div>
+                <div className="zellige flex h-full items-center justify-center"><LogoMark className="size-24 text-white/15" /></div>
               )}
             </div>
             <div className="absolute -bottom-6 end-6 hidden rounded-xl bg-white p-5 shadow-lg sm:block">
@@ -215,10 +215,10 @@ export default async function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-ink text-white/70">
+      <footer className="bg-cedar text-white/70">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <LogoMark className="size-8 text-terra" />
+            <LogoMark className="size-8 text-white/15" />
             <span className="font-display font-semibold text-white">{brand.name}</span>
           </div>
           <nav className="flex flex-wrap gap-5 text-sm">
@@ -235,10 +235,10 @@ export default async function Home() {
 function SectionTitle({ kicker, title, sub, light }: { kicker: string; title: string; sub?: string; light?: boolean }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
-      <p className={`text-xs font-semibold uppercase tracking-[0.2em] ${light ? "text-amber-200" : "text-terra"}`}>{kicker}</p>
+      <p className={`text-xs font-semibold uppercase tracking-[0.2em] ${light ? "text-mint" : "text-terra"}`}>{kicker}</p>
       <h2 className="font-display mt-3 text-3xl font-semibold sm:text-4xl">{title}</h2>
       {sub && <p className={`mt-4 ${light ? "text-white/70" : "text-ink/60"}`}>{sub}</p>}
-      <div className={`mx-auto mt-6 h-0.5 w-14 ${light ? "bg-amber-200/60" : "bg-terra"}`} />
+      <div className={`mx-auto mt-6 h-0.5 w-14 ${light ? "bg-mint/60" : "bg-terra"}`} />
     </div>
   );
 }

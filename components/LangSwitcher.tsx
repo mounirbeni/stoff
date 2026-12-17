@@ -7,7 +7,7 @@ export default function LangSwitcher({ current, light }: { current: Locale; ligh
       {LOCALES.map((l) => (
         <button key={l} name="lang" value={l} title={LOCALE_NAMES[l]}
           className={`rounded-md px-2 py-1 text-xs font-semibold uppercase transition ${
-            l === current ? "bg-terra text-white" : light ? "text-white/80 hover:bg-white/10" : "text-ink/60 hover:bg-sand-dark"}`}>
+            l === current ? (light ? "bg-white text-terra" : "bg-terra text-white") : light ? "text-white/80 hover:bg-white/10" : "text-ink/60 hover:bg-sand-dark"}`}>
           {l === "ar" ? "ع" : l}
         </button>
       ))}
