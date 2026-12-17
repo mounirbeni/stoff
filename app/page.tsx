@@ -86,7 +86,8 @@ export default async function Home() {
               ) : (
                 <div className="mesh grid-lines flex h-full items-center justify-center"><LogoMark className="size-28 text-white/10" /></div>
               )}
-              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/40 to-transparent" />
+              {hero && <div className="absolute inset-0 bg-terra/25 mix-blend-multiply" />}
+              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-cedar/60 to-transparent" />
             </div>
             <div className="absolute -start-4 bottom-10 flex items-center gap-3 rounded-2xl border border-white/60 bg-white/85 p-3.5 pe-5 shadow-xl backdrop-blur-xl sm:-start-8">
               <span className="flex size-11 items-center justify-center rounded-xl bg-terra text-white"><BadgeCheck className="size-6" /></span>
@@ -133,7 +134,8 @@ export default async function Home() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={`/photo/${img}`} alt={t("trade_" + tr)} className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                     ) : <div className="mesh grid-lines absolute inset-0 -z-20" />}
-                    <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/25 to-black/0" />
+                    <div className="absolute inset-0 -z-10 bg-terra/30 mix-blend-multiply" />
+                    <div className="absolute inset-0 -z-10 bg-gradient-to-t from-cedar/95 via-cedar/35 to-transparent" />
                     <span className="flex size-12 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-md"><TradeIcon trade={tr} className="size-6" /></span>
                     <div>
                       <h3 className={`font-display font-bold leading-tight ${big ? "text-2xl" : "text-lg"}`}>{t("trade_" + tr)}</h3>
@@ -159,6 +161,7 @@ export default async function Home() {
               // eslint-disable-next-line @next/next/no-img-element
               <img src={`/photo/${about}`} alt="" className="absolute inset-0 h-full w-full object-cover" />
             ) : <div className="mesh grid-lines absolute inset-0" />}
+            {about && <div className="absolute inset-0 bg-terra/25 mix-blend-multiply" />}
             <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-white/85 p-4 backdrop-blur-xl">
               <div className="flex items-center gap-3"><Gem className="size-5 text-terra" /><span className="text-sm font-bold">{t("why1_t")}</span></div>
               <p className="mt-1 text-xs text-ink/60">{t("why1_d")}</p>
