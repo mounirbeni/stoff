@@ -3,7 +3,7 @@ export type Locale = (typeof LOCALES)[number];
 export const LOCALE_NAMES: Record<Locale, string> = { fr: "Français", en: "English", ar: "العربية", es: "Español" };
 export const INTL_LOCALE: Record<Locale, string> = { fr: "fr-MA", en: "en-GB", ar: "ar-MA", es: "es-ES" };
 
-export const TECH_TRADES = ["plumbing", "electricity", "ac", "general", "consulting"] as const;
+export const TECH_TRADES = ["plumbing", "electricity", "ac", "general"] as const;
 export const CRAFT_TRADES = ["zellige", "tadelakt", "carpentry", "painting", "masonry", "ironwork"] as const;
 export const TRADES = [...TECH_TRADES, ...CRAFT_TRADES] as const;
 export const JOB_STATUSES = ["pending", "in_progress", "done", "cancelled"] as const;
@@ -23,7 +23,7 @@ const en = {
   inv_draft: "Draft", inv_sent: "Sent", inv_paid: "Paid",
   trade_plumbing: "Plumbing", trade_electricity: "Electricity", trade_zellige: "Zellige & tiling", trade_tadelakt: "Tadelakt",
   trade_carpentry: "Carpentry & cedar wood", trade_painting: "Painting & decoration", trade_masonry: "Masonry & plaster",
-  trade_ironwork: "Wrought ironwork", trade_ac: "Air conditioning", trade_general: "General maintenance", trade_consulting: "Technical consultation",
+  trade_ironwork: "Wrought ironwork", trade_ac: "Air conditioning", trade_general: "General maintenance",
   kpi_open_jobs: "Open jobs", kpi_done_month: "Jobs done this month", kpi_revenue_month: "Paid this month", kpi_unpaid: "Outstanding",
   today_jobs: "Today's jobs", recent_requests: "New quote requests", nothing_today: "Nothing scheduled today.",
   new_job: "New job", assigned: "Assigned team", show_public: "Show in public portfolio", scheduled_date: "Scheduled date", no_jobs: "No jobs yet.",
@@ -63,7 +63,7 @@ const fr: Record<BaseKey, string> = {
   inv_draft: "Brouillon", inv_sent: "Envoyée", inv_paid: "Payée",
   trade_plumbing: "Plomberie", trade_electricity: "Électricité", trade_zellige: "Zellige & carrelage", trade_tadelakt: "Tadelakt",
   trade_carpentry: "Menuiserie & bois de cèdre", trade_painting: "Peinture & décoration", trade_masonry: "Maçonnerie & plâtre",
-  trade_ironwork: "Ferronnerie d'art", trade_ac: "Climatisation", trade_general: "Maintenance générale", trade_consulting: "Consultation technique",
+  trade_ironwork: "Ferronnerie d'art", trade_ac: "Climatisation", trade_general: "Maintenance générale",
   kpi_open_jobs: "Chantiers ouverts", kpi_done_month: "Terminés ce mois", kpi_revenue_month: "Encaissé ce mois", kpi_unpaid: "Reste à encaisser",
   today_jobs: "Chantiers du jour", recent_requests: "Nouvelles demandes de devis", nothing_today: "Rien de prévu aujourd'hui.",
   new_job: "Nouveau chantier", assigned: "Équipe assignée", show_public: "Afficher dans les réalisations publiques", scheduled_date: "Date prévue", no_jobs: "Aucun chantier.",
@@ -102,7 +102,7 @@ const ar: Record<BaseKey, string> = {
   inv_draft: "مسودة", inv_sent: "مرسلة", inv_paid: "مدفوعة",
   trade_plumbing: "الترصيص", trade_electricity: "الكهرباء", trade_zellige: "الزليج والتبليط", trade_tadelakt: "التدلاكت",
   trade_carpentry: "النجارة وخشب الأرز", trade_painting: "الصباغة والديكور", trade_masonry: "البناء والجبس",
-  trade_ironwork: "الحدادة الفنية", trade_ac: "التكييف", trade_general: "صيانة عامة", trade_consulting: "استشارة تقنية",
+  trade_ironwork: "الحدادة الفنية", trade_ac: "التكييف", trade_general: "صيانة عامة",
   kpi_open_jobs: "أشغال مفتوحة", kpi_done_month: "منجزة هذا الشهر", kpi_revenue_month: "المحصّل هذا الشهر", kpi_unpaid: "المتبقي للتحصيل",
   today_jobs: "أشغال اليوم", recent_requests: "طلبات عروض أسعار جديدة", nothing_today: "لا شيء مبرمج اليوم.",
   new_job: "شغل جديد", assigned: "الفريق المكلّف", show_public: "إظهار في معرض الأعمال العام", scheduled_date: "التاريخ المبرمج", no_jobs: "لا توجد أشغال.",
@@ -141,7 +141,7 @@ const es: Record<BaseKey, string> = {
   inv_draft: "Borrador", inv_sent: "Enviada", inv_paid: "Pagada",
   trade_plumbing: "Fontanería", trade_electricity: "Electricidad", trade_zellige: "Zellige y alicatado", trade_tadelakt: "Tadelakt",
   trade_carpentry: "Carpintería y cedro", trade_painting: "Pintura y decoración", trade_masonry: "Albañilería y yeso",
-  trade_ironwork: "Forja artística", trade_ac: "Climatización", trade_general: "Mantenimiento general", trade_consulting: "Consultoría técnica",
+  trade_ironwork: "Forja artística", trade_ac: "Climatización", trade_general: "Mantenimiento general",
   kpi_open_jobs: "Trabajos abiertos", kpi_done_month: "Terminados este mes", kpi_revenue_month: "Cobrado este mes", kpi_unpaid: "Pendiente de cobro",
   today_jobs: "Trabajos de hoy", recent_requests: "Nuevas solicitudes de presupuesto", nothing_today: "Nada programado hoy.",
   new_job: "Nuevo trabajo", assigned: "Equipo asignado", show_public: "Mostrar en el portafolio público", scheduled_date: "Fecha prevista", no_jobs: "Sin trabajos.",
@@ -189,7 +189,7 @@ const xen = {
   trade_zellige_d: "Laying and restoring traditional zellige.", trade_tadelakt_d: "Bathrooms, hammams and polished walls.",
   trade_carpentry_d: "Doors, ceilings and carved cedar work.", trade_painting_d: "Lime paint, finishes and decoration.",
   trade_masonry_d: "Repairs, carved plaster and structure.", trade_ironwork_d: "Railings, grilles and decorative iron.",
-  trade_ac_d: "Installation and servicing of AC units.", trade_general_d: "Water heaters, pumps, preventive maintenance and emergency call-outs.", trade_consulting_d: "On-site inspection, diagnosis and advice before any work.",
+  trade_ac_d: "Installation and servicing of AC units.", trade_general_d: "Water heaters, pumps, preventive maintenance and emergency call-outs.",
 };
 type ExtraKey = keyof typeof xen;
 const xfr: Record<ExtraKey, string> = {
@@ -212,7 +212,7 @@ const xfr: Record<ExtraKey, string> = {
   trade_zellige_d: "Pose et restauration de zellige traditionnel.", trade_tadelakt_d: "Salles de bain, hammams et murs polis.",
   trade_carpentry_d: "Portes, plafonds et bois de cèdre sculpté.", trade_painting_d: "Peinture à la chaux, finitions et décoration.",
   trade_masonry_d: "Réparations, plâtre sculpté et gros œuvre.", trade_ironwork_d: "Garde-corps, grilles et fer forgé décoratif.",
-  trade_ac_d: "Installation et entretien de climatiseurs.", trade_general_d: "Chauffe-eau, pompes, maintenance préventive et dépannage d'urgence.", trade_consulting_d: "Visite, diagnostic et conseils avant tous travaux.",
+  trade_ac_d: "Installation et entretien de climatiseurs.", trade_general_d: "Chauffe-eau, pompes, maintenance préventive et dépannage d'urgence.",
 };
 const xar: Record<ExtraKey, string> = {
   trade_photos: "صور الخدمات (قسم خدماتنا)", swipe_hint: "اسحب لرؤية المزيد", tech_title: "الخدمات التقنية", crafts_title: "الحِرف التقليدية", place_name: "المكان (رياض، فندق، فيلا، شركة…)",
@@ -234,7 +234,7 @@ const xar: Record<ExtraKey, string> = {
   trade_zellige_d: "تركيب وترميم الزليج التقليدي.", trade_tadelakt_d: "الحمامات والجدران المصقولة.",
   trade_carpentry_d: "الأبواب والسقوف وخشب الأرز المنقوش.", trade_painting_d: "صباغة الجير، التشطيبات والديكور.",
   trade_masonry_d: "الإصلاحات، الجبس المنقوش والبناء.", trade_ironwork_d: "الدرابزين، الشبابيك والحديد المطروق.",
-  trade_ac_d: "تركيب وصيانة المكيفات.", trade_general_d: "سخانات الماء، المضخات، صيانة وقائية وتدخلات مستعجلة.", trade_consulting_d: "معاينة وتشخيص ونصائح قبل أي أشغال.",
+  trade_ac_d: "تركيب وصيانة المكيفات.", trade_general_d: "سخانات الماء، المضخات، صيانة وقائية وتدخلات مستعجلة.",
 };
 const xes: Record<ExtraKey, string> = {
   trade_photos: "Fotos de los servicios (sección Nuestros servicios)", swipe_hint: "Deslice para ver más", tech_title: "Servicios técnicos", crafts_title: "Artesanía tradicional", place_name: "Lugar (riad, hotel, villa, empresa…)",
@@ -256,7 +256,7 @@ const xes: Record<ExtraKey, string> = {
   trade_zellige_d: "Colocación y restauración de zellige tradicional.", trade_tadelakt_d: "Baños, hammams y paredes pulidas.",
   trade_carpentry_d: "Puertas, techos y cedro tallado.", trade_painting_d: "Pintura a la cal, acabados y decoración.",
   trade_masonry_d: "Reparaciones, yeso tallado y estructura.", trade_ironwork_d: "Barandillas, rejas y forja decorativa.",
-  trade_ac_d: "Instalación y mantenimiento de aire acondicionado.", trade_general_d: "Calentadores, bombas, mantenimiento preventivo y urgencias.", trade_consulting_d: "Visita, diagnóstico y asesoramiento antes de cualquier obra.",
+  trade_ac_d: "Instalación y mantenimiento de aire acondicionado.", trade_general_d: "Calentadores, bombas, mantenimiento preventivo y urgencias.",
 };
 export type DictKey = BaseKey | ExtraKey;
 export const DICTS: Record<Locale, Record<DictKey, string>> = {
