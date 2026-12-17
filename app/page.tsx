@@ -68,7 +68,7 @@ export default async function Home() {
               <a href="#contact" className="group inline-flex items-center gap-2 rounded-full bg-terra px-7 py-4 text-[15px] font-semibold text-white shadow-lg shadow-terra/25 transition hover:bg-terra-dark">
                 {t("cta_quote")}<ArrowRight className="size-4 transition group-hover:translate-x-0.5 rtl:-scale-x-100" />
               </a>
-              <a href="#contact" className="inline-flex items-center gap-2 rounded-full border-2 border-terra bg-white px-7 py-[14px] text-[15px] font-semibold text-terra transition hover:bg-sand">
+              <a href={phoneDigits ? `tel:+${phoneDigits}` : "#contact"} className="inline-flex items-center gap-2 rounded-full border-2 border-terra bg-white px-7 py-[14px] text-[15px] font-semibold text-terra transition hover:bg-sand">
                 <MessagesSquare className="size-4" />{t("free_consult")}
               </a>
               <a href="#work" className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-7 py-4 text-[15px] font-semibold transition hover:border-ink/25">{t("cta_work")}</a>
