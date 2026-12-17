@@ -1,8 +1,8 @@
-import { AirVent, Bath, BrickWall, DoorOpen, Droplets, Fence, Grid3x3, PaintRoller, Wrench, Zap, type LucideProps } from "lucide-react";
+import { AirVent, ClipboardCheck, Bath, BrickWall, DoorOpen, Droplets, Fence, Grid3x3, PaintRoller, Wrench, Zap, type LucideProps } from "lucide-react";
 
 const MAP = {
   plumbing: Droplets, electricity: Zap, zellige: Grid3x3, tadelakt: Bath, carpentry: DoorOpen,
-  painting: PaintRoller, masonry: BrickWall, ironwork: Fence, ac: AirVent, general: Wrench,
+  painting: PaintRoller, masonry: BrickWall, ironwork: Fence, ac: AirVent, general: Wrench, consulting: ClipboardCheck,
 } as const;
 
 export default function TradeIcon({ trade, ...props }: { trade: string } & LucideProps) {
