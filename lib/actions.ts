@@ -196,7 +196,8 @@ export async function setAttendance(f: FormData) {
 export async function markRequest(f: FormData) {
   await requireAuth();
   const id = intOrNull(f, "id");
-  if (id) await db()`UPDATE requests SET status='handled' WHERE id=${id}`;
+  const status = str(f, "status") === "new" ? "new" : "handled";
+  if (id) await db()`UPDATE requests SET status=${status} WHERE id=${id}`;
   revalidatePath("/admin", "layout");
 }
 export async function requestToRiad(f: FormData) {
