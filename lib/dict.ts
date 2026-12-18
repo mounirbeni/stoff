@@ -3,7 +3,7 @@ export type Locale = (typeof LOCALES)[number];
 export const LOCALE_NAMES: Record<Locale, string> = { fr: "Français", en: "English", ar: "العربية", es: "Español" };
 export const INTL_LOCALE: Record<Locale, string> = { fr: "fr-MA", en: "en-GB", ar: "ar-MA", es: "es-ES" };
 
-export const TECH_TRADES = ["plumbing", "electricity", "ac", "general"] as const;
+export const TECH_TRADES = ["plumbing", "electricity", "ac", "general", "renovation"] as const;
 export const CRAFT_TRADES = ["zellige", "tadelakt", "carpentry", "painting", "masonry", "ironwork"] as const;
 export const TRADES = [...TECH_TRADES, ...CRAFT_TRADES] as const;
 export const JOB_STATUSES = ["pending", "in_progress", "done", "cancelled"] as const;
@@ -26,7 +26,7 @@ const en = {
   inv_draft: "Draft", inv_sent: "Sent", inv_paid: "Paid",
   trade_plumbing: "Plumbing", trade_electricity: "Electricity", trade_zellige: "Zellige & tiling", trade_tadelakt: "Tadelakt",
   trade_carpentry: "Carpentry & cedar wood", trade_painting: "Painting & decoration", trade_masonry: "Masonry & plaster",
-  trade_ironwork: "Wrought ironwork", trade_ac: "Air conditioning", trade_general: "General maintenance",
+  trade_ironwork: "Wrought ironwork", trade_ac: "Air conditioning", trade_general: "General maintenance", trade_renovation: "Renovation",
   kpi_open_jobs: "Open jobs", kpi_done_month: "Jobs done this month", kpi_revenue_month: "Paid this month", kpi_unpaid: "Outstanding",
   today_jobs: "Today's jobs", recent_requests: "New quote requests", nothing_today: "Nothing scheduled today.",
   new_job: "New job", assigned: "Assigned team", show_public: "Show in public portfolio", pub_need_photo: "Upload at least one photo below (before / after) to show this job in the portfolio.", scheduled_date: "Scheduled date", no_jobs: "No jobs yet.",
@@ -66,7 +66,7 @@ const fr: Record<BaseKey, string> = {
   inv_draft: "Brouillon", inv_sent: "Envoyée", inv_paid: "Payée",
   trade_plumbing: "Plomberie", trade_electricity: "Électricité", trade_zellige: "Zellige & carrelage", trade_tadelakt: "Tadelakt",
   trade_carpentry: "Menuiserie & bois de cèdre", trade_painting: "Peinture & décoration", trade_masonry: "Maçonnerie & plâtre",
-  trade_ironwork: "Ferronnerie d'art", trade_ac: "Climatisation", trade_general: "Maintenance générale",
+  trade_ironwork: "Ferronnerie d'art", trade_ac: "Climatisation", trade_general: "Maintenance générale", trade_renovation: "Rénovation",
   kpi_open_jobs: "Chantiers ouverts", kpi_done_month: "Terminés ce mois", kpi_revenue_month: "Encaissé ce mois", kpi_unpaid: "Reste à encaisser",
   today_jobs: "Chantiers du jour", recent_requests: "Nouvelles demandes de devis", nothing_today: "Rien de prévu aujourd'hui.",
   new_job: "Nouveau chantier", assigned: "Équipe assignée", show_public: "Afficher dans les réalisations publiques", pub_need_photo: "Ajoutez au moins une photo ci-dessous (avant / après) pour afficher ce chantier dans les réalisations.", scheduled_date: "Date prévue", no_jobs: "Aucun chantier.",
@@ -105,7 +105,7 @@ const ar: Record<BaseKey, string> = {
   inv_draft: "مسودة", inv_sent: "مرسلة", inv_paid: "مدفوعة",
   trade_plumbing: "الترصيص", trade_electricity: "الكهرباء", trade_zellige: "الزليج والتبليط", trade_tadelakt: "التدلاكت",
   trade_carpentry: "النجارة وخشب الأرز", trade_painting: "الصباغة والديكور", trade_masonry: "البناء والجبس",
-  trade_ironwork: "الحدادة الفنية", trade_ac: "التكييف", trade_general: "صيانة عامة",
+  trade_ironwork: "الحدادة الفنية", trade_ac: "التكييف", trade_general: "صيانة عامة", trade_renovation: "الترميم والتجديد",
   kpi_open_jobs: "أشغال مفتوحة", kpi_done_month: "منجزة هذا الشهر", kpi_revenue_month: "المحصّل هذا الشهر", kpi_unpaid: "المتبقي للتحصيل",
   today_jobs: "أشغال اليوم", recent_requests: "طلبات عروض أسعار جديدة", nothing_today: "لا شيء مبرمج اليوم.",
   new_job: "شغل جديد", assigned: "الفريق المكلّف", show_public: "إظهار في معرض الأعمال العام", pub_need_photo: "أضف صورة واحدة على الأقل في الأسفل (قبل / بعد) لإظهار هذا الشغل في معرض الأعمال.", scheduled_date: "التاريخ المبرمج", no_jobs: "لا توجد أشغال.",
@@ -144,7 +144,7 @@ const es: Record<BaseKey, string> = {
   inv_draft: "Borrador", inv_sent: "Enviada", inv_paid: "Pagada",
   trade_plumbing: "Fontanería", trade_electricity: "Electricidad", trade_zellige: "Zellige y alicatado", trade_tadelakt: "Tadelakt",
   trade_carpentry: "Carpintería y cedro", trade_painting: "Pintura y decoración", trade_masonry: "Albañilería y yeso",
-  trade_ironwork: "Forja artística", trade_ac: "Climatización", trade_general: "Mantenimiento general",
+  trade_ironwork: "Forja artística", trade_ac: "Climatización", trade_general: "Mantenimiento general", trade_renovation: "Renovación",
   kpi_open_jobs: "Trabajos abiertos", kpi_done_month: "Terminados este mes", kpi_revenue_month: "Cobrado este mes", kpi_unpaid: "Pendiente de cobro",
   today_jobs: "Trabajos de hoy", recent_requests: "Nuevas solicitudes de presupuesto", nothing_today: "Nada programado hoy.",
   new_job: "Nuevo trabajo", assigned: "Equipo asignado", show_public: "Mostrar en el portafolio público", pub_need_photo: "Suba al menos una foto abajo (antes / después) para mostrar este trabajo en el portafolio.", scheduled_date: "Fecha prevista", no_jobs: "Sin trabajos.",
@@ -179,7 +179,7 @@ const xen = {
   before: "Before", after: "After", photos: "Photos", photo_before: "Before photos", photo_after: "After photos", photo_gallery: "Other photos",
   upload: "Add photo", uploading: "Uploading…", photos_hint: "Photos of jobs marked public appear in the portfolio on the public site.", no_photos: "No photos yet.",
   settings_title: "Site photos", hero_photo: "Main banner photo", about_photo: "About section photo", site_photos_hint: "Use wide, bright photos of your best work. They are resized automatically.",
-  stat1_v: "10", stat1_l: "specialised trades", stat2_v: "1", stat2_l: "single point of contact", stat3_v: "100%", stat3_l: "digital quotes & invoices", stat4_v: "Marrakech", stat4_l: "only",
+  stat1_v: "11", stat1_l: "specialised trades", stat2_v: "1", stat2_l: "single point of contact", stat3_v: "100%", stat3_l: "digital quotes & invoices", stat4_v: "Marrakech", stat4_l: "only",
   about_kicker: "About us", about_title: "A team of craftsmen, organised like a modern company",
   about_text: "We bring together qualified technicians and master artisans who work only in Marrakech — riads, hotels, houses, villas and businesses. Breakdowns, leaks, electrical faults, air conditioning… each call-out is planned, assigned to the right technician, followed up and documented — so owners and managers always know where things stand.",
   process_title: "How we work", step1_t: "Request", step1_d: "Tell us what you need by form, phone or WhatsApp.",
@@ -192,7 +192,7 @@ const xen = {
   trade_zellige_d: "Laying and restoring traditional zellige.", trade_tadelakt_d: "Bathrooms, hammams and polished walls.",
   trade_carpentry_d: "Doors, ceilings and carved cedar work.", trade_painting_d: "Lime paint, finishes and decoration.",
   trade_masonry_d: "Repairs, carved plaster and structure.", trade_ironwork_d: "Railings, grilles and decorative iron.",
-  trade_ac_d: "Installation and servicing of AC units.", trade_general_d: "Water heaters, pumps, preventive maintenance and emergency call-outs.",
+  trade_ac_d: "Installation and servicing of AC units.", trade_general_d: "Water heaters, pumps, preventive maintenance and emergency call-outs.", trade_renovation_d: "Full or partial renovation of riads, apartments, villas and businesses — one team for every trade, from design to handover.",
 };
 type ExtraKey = keyof typeof xen;
 const xfr: Record<ExtraKey, string> = {
@@ -202,7 +202,7 @@ const xfr: Record<ExtraKey, string> = {
   before: "Avant", after: "Après", photos: "Photos", photo_before: "Photos avant", photo_after: "Photos après", photo_gallery: "Autres photos",
   upload: "Ajouter une photo", uploading: "Envoi…", photos_hint: "Les photos des chantiers publics apparaissent dans les réalisations du site.", no_photos: "Aucune photo.",
   settings_title: "Photos du site", hero_photo: "Photo de la bannière principale", about_photo: "Photo de la section À propos", site_photos_hint: "Utilisez des photos larges et lumineuses de vos plus beaux travaux. Elles sont redimensionnées automatiquement.",
-  stat1_v: "10", stat1_l: "métiers spécialisés", stat2_v: "1", stat2_l: "interlocuteur unique", stat3_v: "100%", stat3_l: "devis & factures numériques", stat4_v: "Marrakech", stat4_l: "uniquement",
+  stat1_v: "11", stat1_l: "métiers spécialisés", stat2_v: "1", stat2_l: "interlocuteur unique", stat3_v: "100%", stat3_l: "devis & factures numériques", stat4_v: "Marrakech", stat4_l: "uniquement",
   about_kicker: "Qui sommes-nous", about_title: "Une équipe d'artisans, organisée comme une entreprise moderne",
   about_text: "Nous réunissons des techniciens qualifiés et des maîtres artisans qui travaillent uniquement à Marrakech — riads, hôtels, maisons, villas et entreprises. Pannes, fuites, défauts électriques, climatisation… chaque intervention est planifiée, confiée au bon technicien, suivie et documentée — pour que propriétaires et gérants sachent toujours où en sont les travaux.",
   process_title: "Notre méthode", step1_t: "Demande", step1_d: "Décrivez votre besoin par formulaire, téléphone ou WhatsApp.",
@@ -215,7 +215,7 @@ const xfr: Record<ExtraKey, string> = {
   trade_zellige_d: "Pose et restauration de zellige traditionnel.", trade_tadelakt_d: "Salles de bain, hammams et murs polis.",
   trade_carpentry_d: "Portes, plafonds et bois de cèdre sculpté.", trade_painting_d: "Peinture à la chaux, finitions et décoration.",
   trade_masonry_d: "Réparations, plâtre sculpté et gros œuvre.", trade_ironwork_d: "Garde-corps, grilles et fer forgé décoratif.",
-  trade_ac_d: "Installation et entretien de climatiseurs.", trade_general_d: "Chauffe-eau, pompes, maintenance préventive et dépannage d'urgence.",
+  trade_ac_d: "Installation et entretien de climatiseurs.", trade_general_d: "Chauffe-eau, pompes, maintenance préventive et dépannage d'urgence.", trade_renovation_d: "Rénovation complète ou partielle de riads, appartements, villas et locaux — une seule équipe pour tous les corps de métier, de l’étude à la livraison.",
 };
 const xar: Record<ExtraKey, string> = {
   trade_photos: "صور الخدمات (قسم خدماتنا)", swipe_hint: "اسحب لرؤية المزيد", tech_title: "الخدمات التقنية", crafts_title: "الحِرف التقليدية", place_name: "المكان (رياض، فندق، فيلا، شركة…)",
@@ -224,7 +224,7 @@ const xar: Record<ExtraKey, string> = {
   before: "قبل", after: "بعد", photos: "الصور", photo_before: "صور قبل", photo_after: "صور بعد", photo_gallery: "صور أخرى",
   upload: "إضافة صورة", uploading: "جارٍ الرفع…", photos_hint: "صور الأشغال المعروضة للعموم تظهر في معرض الأعمال على الموقع.", no_photos: "لا توجد صور.",
   settings_title: "صور الموقع", hero_photo: "صورة اللافتة الرئيسية", about_photo: "صورة قسم من نحن", site_photos_hint: "استعمل صورًا عريضة ومضيئة لأجمل أعمالكم. يتم تصغيرها تلقائيًا.",
-  stat1_v: "10", stat1_l: "حِرف متخصصة", stat2_v: "1", stat2_l: "محاور واحد", stat3_v: "100%", stat3_l: "عروض وفواتير رقمية", stat4_v: "مراكش", stat4_l: "فقط",
+  stat1_v: "11", stat1_l: "حِرف متخصصة", stat2_v: "1", stat2_l: "محاور واحد", stat3_v: "100%", stat3_l: "عروض وفواتير رقمية", stat4_v: "مراكش", stat4_l: "فقط",
   about_kicker: "من نحن", about_title: "فريق من الحرفيين، منظّم كشركة حديثة",
   about_text: "نجمع تقنيين مؤهلين ومعلّمين حرفيين يعملون حصريًا في مراكش — رياضات، فنادق، منازل، فيلات وشركات. أعطال، تسربات، مشاكل كهربائية، تكييف… كل تدخّل يُبرمج ويُسند إلى التقني المناسب ويُتابع ويُوثّق — حتى يعرف الملاك والمسيّرون دائمًا أين وصلت الأشغال.",
   process_title: "طريقة عملنا", step1_t: "الطلب", step1_d: "أخبرنا باحتياجك عبر النموذج أو الهاتف أو واتساب.",
@@ -237,7 +237,7 @@ const xar: Record<ExtraKey, string> = {
   trade_zellige_d: "تركيب وترميم الزليج التقليدي.", trade_tadelakt_d: "الحمامات والجدران المصقولة.",
   trade_carpentry_d: "الأبواب والسقوف وخشب الأرز المنقوش.", trade_painting_d: "صباغة الجير، التشطيبات والديكور.",
   trade_masonry_d: "الإصلاحات، الجبس المنقوش والبناء.", trade_ironwork_d: "الدرابزين، الشبابيك والحديد المطروق.",
-  trade_ac_d: "تركيب وصيانة المكيفات.", trade_general_d: "سخانات الماء، المضخات، صيانة وقائية وتدخلات مستعجلة.",
+  trade_ac_d: "تركيب وصيانة المكيفات.", trade_general_d: "سخانات الماء، المضخات، صيانة وقائية وتدخلات مستعجلة.", trade_renovation_d: "ترميم وتجديد كلي أو جزئي للرياضات والشقق والفيلات والمحلات — فريق واحد لكل الحِرف، من الدراسة إلى التسليم.",
 };
 const xes: Record<ExtraKey, string> = {
   trade_photos: "Fotos de los servicios (sección Nuestros servicios)", swipe_hint: "Deslice para ver más", tech_title: "Servicios técnicos", crafts_title: "Artesanía tradicional", place_name: "Lugar (riad, hotel, villa, empresa…)",
@@ -246,7 +246,7 @@ const xes: Record<ExtraKey, string> = {
   before: "Antes", after: "Después", photos: "Fotos", photo_before: "Fotos antes", photo_after: "Fotos después", photo_gallery: "Otras fotos",
   upload: "Añadir foto", uploading: "Subiendo…", photos_hint: "Las fotos de los trabajos públicos aparecen en el portafolio del sitio.", no_photos: "Sin fotos.",
   settings_title: "Fotos del sitio", hero_photo: "Foto del banner principal", about_photo: "Foto de la sección Nosotros", site_photos_hint: "Use fotos amplias y luminosas de sus mejores trabajos. Se redimensionan automáticamente.",
-  stat1_v: "10", stat1_l: "oficios especializados", stat2_v: "1", stat2_l: "interlocutor único", stat3_v: "100%", stat3_l: "presupuestos y facturas digitales", stat4_v: "Marrakech", stat4_l: "solamente",
+  stat1_v: "11", stat1_l: "oficios especializados", stat2_v: "1", stat2_l: "interlocutor único", stat3_v: "100%", stat3_l: "presupuestos y facturas digitales", stat4_v: "Marrakech", stat4_l: "solamente",
   about_kicker: "Quiénes somos", about_title: "Un equipo de artesanos, organizado como una empresa moderna",
   about_text: "Reunimos técnicos cualificados y maestros artesanos que trabajan solo en Marrakech: riads, hoteles, casas, villas y empresas. Averías, fugas, fallos eléctricos, climatización… cada intervención se planifica, se asigna al técnico adecuado, se supervisa y se documenta, para que propietarios y gerentes sepan siempre en qué punto están las obras.",
   process_title: "Cómo trabajamos", step1_t: "Solicitud", step1_d: "Cuéntenos su necesidad por formulario, teléfono o WhatsApp.",
@@ -259,7 +259,7 @@ const xes: Record<ExtraKey, string> = {
   trade_zellige_d: "Colocación y restauración de zellige tradicional.", trade_tadelakt_d: "Baños, hammams y paredes pulidas.",
   trade_carpentry_d: "Puertas, techos y cedro tallado.", trade_painting_d: "Pintura a la cal, acabados y decoración.",
   trade_masonry_d: "Reparaciones, yeso tallado y estructura.", trade_ironwork_d: "Barandillas, rejas y forja decorativa.",
-  trade_ac_d: "Instalación y mantenimiento de aire acondicionado.", trade_general_d: "Calentadores, bombas, mantenimiento preventivo y urgencias.",
+  trade_ac_d: "Instalación y mantenimiento de aire acondicionado.", trade_general_d: "Calentadores, bombas, mantenimiento preventivo y urgencias.", trade_renovation_d: "Renovación total o parcial de riads, apartamentos, villas y locales: un solo equipo para todos los oficios, del estudio a la entrega.",
 };
 export type DictKey = BaseKey | ExtraKey;
 export const DICTS: Record<Locale, Record<DictKey, string>> = {

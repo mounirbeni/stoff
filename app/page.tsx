@@ -128,9 +128,11 @@ export default async function Home() {
             </div>
             <div className={`no-scrollbar mx-auto mt-5 flex max-w-6xl snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 lg:grid lg:overflow-visible ${big ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
               {group.map((tr) => {
-                const img = tradePhotos.get(tr);
+                // Renovation is the umbrella service: a full-width banner on desktop
+                const wide = tr === "renovation";
+                const img = tradePhotos.get(tr) ?? (wide ? tradePhotos.get("masonry") : undefined);
                 return (
-                  <article key={tr} className={`group relative isolate flex shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl text-white lg:w-auto ${big ? "aspect-[3/4] w-[80%] p-5 sm:w-[45%]" : "aspect-[4/5] w-[62%] p-4 sm:w-[36%] lg:aspect-[16/9]"}`}>
+                  <article key={tr} className={`group relative isolate flex shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl text-white lg:w-auto ${big ? "aspect-[3/4] w-[80%] p-5 sm:w-[45%]" : "aspect-[4/5] w-[62%] p-4 sm:w-[36%] lg:aspect-[16/9]"} ${wide ? "lg:col-span-4 lg:aspect-[16/5] lg:p-8" : ""}`}>
                     {img ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={`/photo/${img}`} alt={t("trade_" + tr)} className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
@@ -139,8 +141,8 @@ export default async function Home() {
                     <div className="absolute inset-0 -z-10 bg-gradient-to-t from-cedar/95 via-cedar/35 to-transparent" />
                     <span className="flex size-12 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-md"><TradeIcon trade={tr} className="size-6" /></span>
                     <div>
-                      <h3 className={`font-display font-bold leading-tight ${big ? "text-2xl" : "text-lg"}`}>{t("trade_" + tr)}</h3>
-                      <p className={`mt-2 leading-relaxed text-white/80 ${big ? "text-sm" : "text-xs"}`}>{t(`trade_${tr}_d`)}</p>
+                      <h3 className={`font-display font-bold leading-tight ${big ? "text-2xl" : "text-lg"} ${wide ? "lg:text-4xl" : ""}`}>{t("trade_" + tr)}</h3>
+                      <p className={`mt-2 leading-relaxed text-white/80 ${big ? "text-sm" : "text-xs"} ${wide ? "lg:max-w-xl lg:text-base" : ""}`}>{t(`trade_${tr}_d`)}</p>
                       <a href="#contact" className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-terra transition hover:bg-sand">
                         {t("cta_quote")}<ArrowRight className="size-4 rtl:-scale-x-100" />
                       </a>
