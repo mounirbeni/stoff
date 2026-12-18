@@ -38,12 +38,18 @@ export default async function Home() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3">
           <a href="#top" className="flex min-w-0 items-center gap-2.5">
             <LogoMark className="size-8 text-terra" />
-            <span className="truncate text-[15px] font-bold tracking-tight">{brand.name}</span>
+            <span className="hidden truncate text-[15px] font-bold tracking-tight min-[380px]:block">{brand.name}</span>
           </a>
           <nav className="hidden items-center gap-1 text-sm font-medium text-ink/70 lg:flex">
             {nav.map(([href, k]) => <a key={href} href={href} className="rounded-full px-4 py-2 transition hover:bg-sand hover:text-ink">{t(k)}</a>)}
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
+            {phoneDigits && (
+              <a href={`tel:+${phoneDigits}`} aria-label={t("urgent_call")} className="inline-flex items-center gap-1.5 rounded-full bg-red-600 px-3.5 py-2 text-sm font-bold text-white shadow-md shadow-red-600/30 transition hover:bg-red-700">
+                <span className="relative flex size-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/80" /><span className="relative inline-flex size-2 rounded-full bg-white" /></span>
+                {t("urgent")}
+              </a>
+            )}
             <LangSwitcher current={locale} />
             <a href="#contact" className="hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition hover:bg-terra sm:inline-flex">
               {t("cta_quote")}<ArrowUpRight className="size-4 rtl:-scale-x-100" />
