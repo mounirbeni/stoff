@@ -1,4 +1,4 @@
-# Ocre Services — Marrakech
+# STE BOUADI — Marrakech
 
 Website + leader dashboard for a team of artisans and technicians working in the riads of Marrakech.
 

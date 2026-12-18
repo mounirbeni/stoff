@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/site";
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600", "700"], variable: "--font-arabic", display: "swap" });
 
-const NAME = process.env.BRAND_NAME || "Ocre Services";
+const NAME = process.env.BRAND_NAME || "STE BOUADI";
 const DESCRIPTION = "Technical maintenance and repairs in Marrakech — plumbing, electricity, air conditioning — for riads, hotels, houses, villas and businesses. Traditional crafts too.";
 
 export const metadata: Metadata = {
