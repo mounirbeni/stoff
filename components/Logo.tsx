@@ -1,13 +1,6 @@
 export function LogoMark({ className = "size-9" }: { className?: string }) {
-  // Eight-point star (khatam), a classic Moroccan motif
+  // House + wrench: technical maintenance for any property
   return (
-    <svg viewBox="0 0 40 40" className={className} aria-hidden>
-      <rect width="40" height="40" rx="9" fill="currentColor" />
-      <g fill="none" stroke="#f7f1e7" strokeWidth="1.6">
-        <rect x="11" y="11" width="18" height="18" />
-        <rect x="11" y="11" width="18" height="18" transform="rotate(45 20 20)" />
-        <circle cx="20" cy="20" r="3.2" />
-      </g>
-    </svg>
+    <svg className={className} aria-hidden viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="currentColor"/><path d="M9 22 24 10l15 12v15a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z" fill="none" stroke="#fff" strokeWidth="3" strokeLinejoin="round"/><g transform="rotate(-45 24 28)" fill="none" stroke="#5ee6a0" strokeWidth="3.2" strokeLinecap="round"><path d="M26.97 20.03A4.2 4.2 0 1 1 21.03 20.03"/><path d="M24 27.4v9.2"/></g></svg>
   );
 }
