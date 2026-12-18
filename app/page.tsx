@@ -22,7 +22,7 @@ export default async function Home() {
         (SELECT id FROM photos WHERE job_id=j.id AND kind='after' ORDER BY id LIMIT 1) AS after_id,
         (SELECT id FROM photos WHERE job_id=j.id AND kind='gallery' ORDER BY id LIMIT 1) AS gallery_id
       FROM jobs j LEFT JOIN riads r ON r.id = j.riad_id
-      WHERE j.is_public AND j.status = 'done' ORDER BY j.scheduled_date DESC NULLS LAST, j.id DESC LIMIT 6`;
+      WHERE j.is_public AND j.status = 'done' AND EXISTS (SELECT 1 FROM photos p WHERE p.job_id = j.id) ORDER BY j.scheduled_date DESC NULLS LAST, j.id DESC LIMIT 6`;
     site = await db()`SELECT id, kind FROM photos WHERE job_id IS NULL AND (kind IN ('hero','about') OR kind LIKE 'trade\\_%')`;
   } catch { /* database not configured yet */ }
   const hero = site.find((p) => p.kind === "hero")?.id;

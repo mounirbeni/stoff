@@ -7,6 +7,7 @@ export default async function JobForm({ job, defaults = {} }: { job?: Row; defau
   const { t } = await getT();
   const riads = await db()`SELECT id, name FROM riads ORDER BY name`;
   const members = await db()`SELECT id, name, trade FROM members WHERE active OR id = ANY(${job?.member_ids ?? []}::int[]) ORDER BY name`;
+  const hasPhotos = job ? (await db()`SELECT 1 FROM photos WHERE job_id=${job.id} LIMIT 1`).length > 0 : false;
   const v = (k: string) => job?.[k] ?? defaults[k] ?? "";
   return (
     <form action={saveJob} className="card grid gap-4 sm:grid-cols-2">
@@ -41,7 +42,12 @@ export default async function JobForm({ job, defaults = {} }: { job?: Row; defau
           ))}
         </div></div>
       <div className="sm:col-span-2"><label className="label">{t("description")}</label><textarea name="description" rows={4} defaultValue={v("description")} className="input" /></div>
-      <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" name="is_public" defaultChecked={job?.is_public} /> {t("show_public")}</label>
+      <div className="sm:col-span-2">
+        <label className={`flex items-center gap-2 text-sm ${hasPhotos ? "" : "cursor-not-allowed text-ink/40"}`}>
+          <input type="checkbox" name="is_public" disabled={!hasPhotos} defaultChecked={hasPhotos && job?.is_public} /> {t("show_public")}
+        </label>
+        {!hasPhotos && <p className="mt-1 ps-6 text-xs text-ink/50">{t("pub_need_photo")}</p>}
+      </div>
       {defaults.next && <input type="hidden" name="next" value={defaults.next} />}
       <div className="sm:col-span-2"><button className="btn">{t("save")}</button></div>
     </form>

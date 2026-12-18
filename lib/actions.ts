@@ -122,7 +122,9 @@ export async function saveJob(f: FormData) {
   const priority = oneOf(str(f, "priority"), PRIORITIES, "normal");
   const date = dateOrNull(f, "scheduled_date");
   const members = f.getAll("member_ids").map((x) => parseInt(String(x), 10)).filter((n) => n > 0);
-  const price = num(f, "price"), desc = str(f, "description"), pub = f.get("is_public") === "on";
+  const price = num(f, "price"), desc = str(f, "description"), wantPub = f.get("is_public") === "on";
+  // A job can only be public once it has at least one photo
+  const pub = wantPub && !!id && (await db()`SELECT 1 FROM photos WHERE job_id=${id} LIMIT 1`).length > 0;
   if (id) {
     await db()`UPDATE jobs SET title=${title}, riad_id=${riad}, trade=${trade}, status=${status}, priority=${priority},
       scheduled_date=${date}, member_ids=${members}::int[], price=${price}, description=${desc}, is_public=${pub} WHERE id=${id}`;
