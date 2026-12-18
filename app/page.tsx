@@ -46,7 +46,6 @@ export default async function Home() {
           <div className="flex shrink-0 items-center gap-2">
             {phoneDigits && (
               <a href={`tel:+${phoneDigits}`} aria-label={t("urgent_call")} className="inline-flex items-center gap-1.5 rounded-full bg-red-600 px-3.5 py-2 text-sm font-bold text-white shadow-md shadow-red-600/30 transition hover:bg-red-700">
-                <span className="relative flex size-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/80" /><span className="relative inline-flex size-2 rounded-full bg-white" /></span>
                 {t("urgent")}
               </a>
             )}
