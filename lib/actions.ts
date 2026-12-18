@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { db } from "./db";
 import { checkPassword, endSession, requireAuth, startSession } from "./auth";
-import { INVOICE_STATUSES, JOB_STATUSES, LOCALES, PRIORITIES, TRADES } from "./dict";
+import { INVOICE_STATUSES, JOB_STATUSES, LOCALES, PRIORITIES, REQ_CATEGORIES, TRADES, URGENCIES } from "./dict";
 import { isISODate, todayISO } from "./dates";
 
 const str = (f: FormData, k: string, max = 2000) => {
@@ -49,8 +49,14 @@ export async function submitRequest(_: unknown, f: FormData) {
   if (str(f, "website")) return { ok: true }; // honeypot
   const name = str(f, "name", 120), message = str(f, "message", 3000);
   if (!name || !message) return { ok: false };
-  await db()`INSERT INTO requests (name, riad, phone, email, message)
-    VALUES (${name}, ${str(f, "riad", 160)}, ${str(f, "phone", 40)}, ${str(f, "email", 160)}, ${message})`;
+  const phone = str(f, "phone", 40);
+  if (!phone) return { ok: false };
+  const pick = (k: string, ok: readonly string[]) => { const v = str(f, k, 40); return v && ok.includes(v) ? v : null; };
+  const category = pick("category", REQ_CATEGORIES), service = pick("service", [...TRADES, "other"]), urgency = pick("urgency", URGENCIES);
+  const d = str(f, "preferred_date", 10), preferred = d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null;
+  await db()`INSERT INTO requests (name, riad, phone, email, message, category, neighborhood, address, service, urgency, preferred_date)
+    VALUES (${name}, ${str(f, "riad", 160)}, ${phone}, ${str(f, "email", 160)}, ${message}, ${category}, ${str(f, "neighborhood", 120)},
+      ${str(f, "address", 300)}, ${service}, ${urgency}, ${preferred})`;
   revalidatePath("/admin");
   return { ok: true };
 }

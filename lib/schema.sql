@@ -58,6 +58,12 @@ CREATE TABLE IF NOT EXISTS requests (
   phone TEXT,
   email TEXT,
   message TEXT NOT NULL,
+  category TEXT,
+  neighborhood TEXT,
+  address TEXT,
+  service TEXT,
+  urgency TEXT,
+  preferred_date DATE,
   status TEXT NOT NULL DEFAULT 'new',
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -70,3 +76,10 @@ CREATE TABLE IF NOT EXISTS photos (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS photos_job_idx ON photos(job_id);
+
+ALTER TABLE requests ADD COLUMN IF NOT EXISTS category TEXT;
+ALTER TABLE requests ADD COLUMN IF NOT EXISTS neighborhood TEXT;
+ALTER TABLE requests ADD COLUMN IF NOT EXISTS address TEXT;
+ALTER TABLE requests ADD COLUMN IF NOT EXISTS service TEXT;
+ALTER TABLE requests ADD COLUMN IF NOT EXISTS urgency TEXT;
+ALTER TABLE requests ADD COLUMN IF NOT EXISTS preferred_date DATE;
