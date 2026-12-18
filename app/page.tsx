@@ -237,7 +237,7 @@ export default async function Home() {
                         <span className="text-xs text-ink/40">{date(w.d, { month: "short", year: "numeric" })}</span>
                       </div>
                       <h3 className="mt-4 text-lg font-bold">{w.title}</h3>
-                      {w.neighborhood && <p className="mt-1 inline-flex items-center gap-1 text-sm text-ink/50"><MapPin className="size-3.5" />{w.neighborhood}, Marrakech</p>}
+                      {w.neighborhood && <p className="mt-1 inline-flex items-center gap-1 text-sm text-ink/50"><MapPin className="size-3.5" />{w.neighborhood}, {t("city")}</p>}
                       {w.description && <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ink/55">{w.description}</p>}
                     </div>
                   </article>
@@ -280,7 +280,7 @@ export default async function Home() {
             {nav.map(([href, k]) => <a key={href} href={href} className="hover:text-terra">{t(k)}</a>)}
           </nav>
         </div>
-        <div className="mx-auto max-w-6xl border-t border-ink/5 py-6 text-xs text-ink/45">© {new Date().getFullYear()} {brand.name} — Marrakech. {t("rights")}</div>
+        <div className="mx-auto max-w-6xl border-t border-ink/5 py-6 text-xs text-ink/45">© {new Date().getFullYear()} {brand.name} — {t("city")}. {t("rights")}</div>
       </footer>
     </div>
   );

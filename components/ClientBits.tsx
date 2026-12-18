@@ -103,7 +103,7 @@ export function QuoteForm({ t }: { t: Record<string, string> }) {
         <div>
           <label className="label">{t.f_neighborhood}</label>
           <input name="neighborhood" list="mk-neighborhoods" className="input" />
-          <datalist id="mk-neighborhoods">{NEIGHBORHOODS.map((n) => <option key={n} value={n} />)}</datalist>
+          <datalist id="mk-neighborhoods">{(t.nbh_list ? t.nbh_list.split("|") : [...NEIGHBORHOODS]).map((n) => <option key={n} value={n} />)}</datalist>
         </div>
         <div className="sm:col-span-2"><label className="label">{t.f_address} *</label><input name="address" required autoComplete="street-address" className="input" /></div>
         <div className="flex flex-col-reverse gap-3 sm:col-span-2 sm:flex-row sm:items-center">
