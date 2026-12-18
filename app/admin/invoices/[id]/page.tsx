@@ -43,7 +43,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
           <div className="flex items-center gap-3">
             <LogoMark className="size-12 text-white/15" />
             <div>
-              <div className="font-display text-xl font-bold">{brand.name}</div>
+              <div className="font-display brand-name text-xl font-bold">{brand.name}</div>
               <div className="text-sm text-white/70">Marrakech, Maroc</div>
             </div>
           </div>

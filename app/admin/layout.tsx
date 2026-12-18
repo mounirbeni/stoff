@@ -24,7 +24,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="min-h-screen lg:flex">
       <aside className="no-print zellige text-white lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0">
         <div className="flex items-center justify-between gap-2 p-4 lg:block">
-          <Link href="/admin" className="font-display block font-bold leading-tight">{brand.name}</Link>
+          <Link href="/admin" className="font-display brand-name block font-bold leading-tight">{brand.name}</Link>
           <div className="flex items-center gap-1 lg:mt-4">
             <LangSwitcher current={locale} light />
             <Link href="/" aria-label={t("nav_site")} className="rounded-full p-2 text-white/70 hover:bg-white/10 lg:hidden"><Globe className="size-5" /></Link>

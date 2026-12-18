@@ -13,7 +13,7 @@ export default async function LoginPage() {
     <main className="zellige flex min-h-screen items-center justify-center p-5">
       <div className="card w-full max-w-sm">
         <div className="mb-4 flex justify-end"><LangSwitcher current={locale} /></div>
-        <h1 className="font-display text-xl font-bold">{brand.name}</h1>
+        <h1 className="font-display brand-name text-xl font-bold">{brand.name}</h1>
         <p className="mb-6 text-sm text-ink/60">{t("login")}</p>
         <LoginForm t={DICTS[locale]} />
       </div>

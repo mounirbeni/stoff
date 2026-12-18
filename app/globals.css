@@ -70,3 +70,4 @@ input[type="date"].input::-webkit-date-and-time-value { text-align: start; }
   .invoice-doc { box-shadow: none !important; max-width: none !important; border-radius: 0 !important; }
   .invoice-doc, .invoice-doc * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+.brand-name { word-spacing: 0.28em; }

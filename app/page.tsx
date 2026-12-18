@@ -38,7 +38,7 @@ export default async function Home() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3">
           <a href="#top" className="flex min-w-0 items-center gap-2.5">
             <LogoMark className="size-8 text-terra" />
-            <span className="hidden truncate text-[15px] font-bold tracking-tight min-[380px]:block">{brand.name}</span>
+            <span className="hidden truncate text-[15px] font-bold tracking-tight min-[380px]:block brand-name">{brand.name}</span>
           </a>
           <nav className="hidden items-center gap-1 text-sm font-medium text-ink/70 lg:flex">
             {nav.map(([href, k]) => <a key={href} href={href} className="rounded-full px-4 py-2 transition hover:bg-sand hover:text-ink">{t(k)}</a>)}
@@ -275,7 +275,7 @@ export default async function Home() {
       {/* Footer */}
       <footer className="border-t border-ink/5 px-4">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2.5"><LogoMark className="size-8 text-terra" /><span className="font-bold tracking-tight">{brand.name}</span></div>
+          <div className="flex items-center gap-2.5"><LogoMark className="size-8 text-terra" /><span className="brand-name font-bold tracking-tight">{brand.name}</span></div>
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/60">
             {nav.map(([href, k]) => <a key={href} href={href} className="hover:text-terra">{t(k)}</a>)}
           </nav>
