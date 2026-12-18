@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   ArrowRight, ArrowUpRight, BadgeCheck, CalendarCheck, CircleCheck, ClipboardList, FileText, Gem, HardHat, Mail, MapPin, MessageCircle, Phone, MessagesSquare } from "lucide-react";
 import { getT } from "@/lib/i18n";
@@ -272,7 +271,6 @@ export default async function Home() {
           <div className="flex items-center gap-2.5"><LogoMark className="size-8 text-terra" /><span className="font-bold tracking-tight">{brand.name}</span></div>
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/60">
             {nav.map(([href, k]) => <a key={href} href={href} className="hover:text-terra">{t(k)}</a>)}
-            <Link href="/admin" className="hover:text-terra">{t("admin_area")}</Link>
           </nav>
         </div>
         <div className="mx-auto max-w-6xl border-t border-ink/5 py-6 text-xs text-ink/45">© {new Date().getFullYear()} {brand.name} — Marrakech. {t("rights")}</div>
