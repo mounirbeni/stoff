@@ -35,11 +35,11 @@ export default async function Home() {
   return (
     <div className="overflow-x-clip bg-white text-ink">
       {/* Floating navbar */}
-      <header className="fixed inset-x-0 top-4 z-50 px-4">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-full border border-ink/5 bg-white/80 ps-3 pe-2 shadow-lg shadow-ink/5 backdrop-blur-xl">
-          <a href="#top" className="flex items-center gap-2.5">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/5 bg-white/95 px-4 shadow-sm shadow-ink/5 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3">
+          <a href="#top" className="flex min-w-0 items-center gap-2.5">
             <LogoMark className="size-8 text-terra" />
-            <span className="hidden text-[15px] font-bold tracking-tight sm:block">{brand.name}</span>
+            <span className="truncate text-[15px] font-bold tracking-tight">{brand.name}</span>
           </a>
           <nav className="hidden items-center gap-1 text-sm font-medium text-ink/70 lg:flex">
             {nav.map(([href, k]) => <a key={href} href={href} className="rounded-full px-4 py-2 transition hover:bg-sand hover:text-ink">{t(k)}</a>)}
@@ -176,8 +176,8 @@ export default async function Home() {
           </div>
           <div className="grid grid-cols-2 gap-4 lg:col-span-2 lg:grid-cols-4">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className={`rounded-3xl p-6 ${i === 1 ? "bg-terra text-white" : "border border-ink/5 bg-white"}`}>
-                <div className="font-display text-4xl font-extrabold">{t(`stat${i}_v`)}</div>
+              <div key={i} className={`min-w-0 rounded-3xl p-5 sm:p-6 ${i === 1 ? "bg-terra text-white" : "border border-ink/5 bg-white"}`}>
+                <div className={`font-display font-extrabold ${t(`stat${i}_v`).length > 6 ? "text-[1.4rem] sm:text-4xl" : "text-4xl"}`}>{t(`stat${i}_v`)}</div>
                 <div className={`mt-2 text-sm ${i === 1 ? "text-white/75" : "text-ink/55"}`}>{t(`stat${i}_l`)}</div>
               </div>
             ))}
