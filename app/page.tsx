@@ -59,51 +59,42 @@ export default async function Home() {
       </header>
 
       {/* Hero */}
-      <section id="top" className="relative px-4 pt-28 pb-16 sm:pt-32">
-        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[38rem] bg-gradient-to-b from-sand to-white" />
-        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-terra/15 bg-white px-3 py-1.5 text-xs font-semibold text-terra shadow-sm">
-              <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-terra/60" /><span className="relative inline-flex size-2 rounded-full bg-terra" /></span>
+      <section id="top" className="px-3 pt-20 pb-10 sm:px-4 sm:pt-24">
+        <div className="relative isolate mx-auto flex min-h-[640px] max-w-7xl items-end overflow-hidden rounded-[2rem] bg-cedar text-white sm:min-h-[700px] sm:rounded-[2.5rem] lg:items-center">
+          {hero && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={`/photo/${hero}`} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover object-[35%_center] max-lg:object-[30%_20%] -scale-x-100 rtl:scale-x-100" />
+          )}
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-cedar from-45% via-cedar/70 to-cedar/0 lg:bg-gradient-to-r lg:from-cedar lg:via-cedar/75 lg:to-transparent rtl:lg:bg-gradient-to-l" />
+          <div className="w-full px-6 pt-64 pb-10 sm:px-12 sm:pt-80 lg:max-w-[52%] lg:py-16">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+              <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-mint/70" /><span className="relative inline-flex size-2 rounded-full bg-mint" /></span>
               {t("hero_kicker")}
             </span>
-            <h1 className="font-display mt-6 text-[2.6rem] font-extrabold leading-[1.05] sm:text-6xl lg:text-[4.1rem]">{t("hero_title")}</h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/60">{t("hero_sub")}</p>
+            <h1 className="font-display mt-6 text-[2.5rem] font-extrabold leading-[1.05] sm:text-6xl lg:text-[3.6rem]">{t("hero_title")}</h1>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">{t("hero_sub")}</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href="#contact" className="group inline-flex items-center gap-2 rounded-full bg-terra px-7 py-4 text-[15px] font-semibold text-white shadow-lg shadow-terra/25 transition hover:bg-terra-dark">
+              <a href="#contact" className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 text-[15px] font-semibold text-terra shadow-lg shadow-black/20 transition hover:bg-sand">
                 {t("cta_quote")}<ArrowRight className="size-4 transition group-hover:translate-x-0.5 rtl:-scale-x-100" />
               </a>
-              <a href="tel:+212601439975" className="group inline-flex items-center gap-2 rounded-full border-2 border-terra bg-white px-7 py-[14px] text-[15px] font-semibold text-terra transition hover:bg-sand">
+              <a href="tel:+212601439975" className="group inline-flex items-center gap-2 rounded-full border-2 border-white/80 px-7 py-[14px] text-[15px] font-semibold text-white transition hover:bg-white/10">
                 <MessagesSquare className="size-4" />{t("free_consult")}<ArrowRight className="size-4 transition group-hover:translate-x-0.5 rtl:-scale-x-100" />
               </a>
-              <a href="#work" className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-7 py-4 text-[15px] font-semibold transition hover:border-ink/25">{t("cta_work")}</a>
+              <a href="#work" className="inline-flex items-center gap-2 rounded-full px-5 py-4 text-[15px] font-semibold text-white/85 underline-offset-4 transition hover:text-white hover:underline">{t("cta_work")}</a>
             </div>
-            <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-ink/70">
+            <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-white/80">
               {["trust1", "trust2", "trust3"].map((k) => (
-                <li key={k} className="inline-flex items-center gap-2"><CircleCheck className="size-4 text-terra" />{t(k)}</li>
+                <li key={k} className="inline-flex items-center gap-2"><CircleCheck className="size-4 text-mint" />{t(k)}</li>
               ))}
             </ul>
           </div>
-
-          <div className="relative">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-2xl shadow-cedar/20 sm:aspect-[5/5.5]">
-              {hero ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={`/photo/${hero}`} alt="" className="h-full w-full object-cover" />
-              ) : (
-                <div className="mesh grid-lines flex h-full items-center justify-center"><LogoMark className="size-28 text-white/10" /></div>
-              )}
-              {hero && <div className="absolute inset-0 bg-terra/25 mix-blend-multiply" />}
-              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-cedar/60 to-transparent" />
-            </div>
-            <div className="absolute -start-4 bottom-10 flex items-center gap-3 rounded-2xl border border-white/60 bg-white/85 p-3.5 pe-5 shadow-xl backdrop-blur-xl sm:-start-8">
-              <span className="flex size-11 items-center justify-center rounded-xl bg-terra text-white"><BadgeCheck className="size-6" /></span>
-              <div><div className="text-sm font-bold">{t("float1_t")}</div><div className="text-xs text-ink/55">{t("float1_d")}</div></div>
-            </div>
-            <div className="absolute -end-3 top-8 hidden items-center gap-3 rounded-2xl border border-white/60 bg-white/85 p-3.5 pe-5 shadow-xl backdrop-blur-xl sm:flex">
-              <span className="flex size-11 items-center justify-center rounded-xl bg-sand text-terra"><CalendarCheck className="size-6" /></span>
-              <div className="text-sm font-bold">{t("float2_t")}</div>
-            </div>
+          <div className="absolute end-8 bottom-8 hidden items-center gap-3 rounded-2xl border border-white/20 bg-white/10 p-3.5 pe-5 text-white shadow-xl backdrop-blur-xl lg:flex">
+            <span className="flex size-11 items-center justify-center rounded-xl bg-white text-terra"><BadgeCheck className="size-6" /></span>
+            <div><div className="text-sm font-bold">{t("float1_t")}</div><div className="text-xs text-white/70">{t("float1_d")}</div></div>
+          </div>
+          <div className="absolute end-8 top-8 hidden items-center gap-3 rounded-2xl border border-white/20 bg-white/10 p-3.5 pe-5 text-white shadow-xl backdrop-blur-xl lg:flex">
+            <span className="flex size-11 items-center justify-center rounded-xl bg-white text-terra"><CalendarCheck className="size-6" /></span>
+            <div className="text-sm font-bold">{t("float2_t")}</div>
           </div>
         </div>
       </section>
