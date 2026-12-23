@@ -60,35 +60,35 @@ export default async function Home() {
 
       {/* Hero */}
       <section id="top" className="px-3 pt-20 pb-10 sm:px-4 sm:pt-24">
-        <div className="relative isolate mx-auto flex min-h-[640px] max-w-7xl items-end overflow-hidden rounded-[2rem] bg-cedar text-white sm:min-h-[700px] sm:rounded-[2.5rem] lg:items-center">
+        <div className="relative isolate mx-auto flex max-w-7xl lg:min-h-[700px] items-end overflow-hidden rounded-[2rem] bg-cedar text-white sm:rounded-[2.5rem] lg:items-center">
           {hero && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={`/photo/${hero}`} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover max-lg:h-[62%] max-lg:object-[22%_60%] lg:object-[35%_center] lg:-scale-x-100 lg:rtl:scale-x-100" />
+            <img src={`/photo/${hero}`} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover max-lg:h-[50%] max-lg:object-[22%_60%] max-lg:[mask-image:linear-gradient(to_bottom,black_60%,transparent)] lg:object-[35%_center] lg:-scale-x-100 lg:rtl:scale-x-100" />
           )}
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-cedar from-40% via-cedar/40 via-55% to-cedar/0 to-70% lg:bg-gradient-to-r lg:from-cedar lg:via-cedar/75 lg:to-transparent rtl:lg:bg-gradient-to-l" />
-          <div className="w-full px-5 pt-[17rem] pb-8 sm:px-12 sm:pt-96 lg:max-w-[52%] lg:py-16">
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-cedar from-40% via-cedar/30 via-55% to-cedar/0 to-70% lg:bg-gradient-to-r lg:from-cedar lg:via-cedar/75 lg:to-transparent rtl:lg:bg-gradient-to-l" />
+          <div className="w-full px-5 pt-44 pb-7 sm:px-12 sm:pt-72 lg:max-w-[52%] lg:py-16">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-semibold sm:text-xs text-white backdrop-blur-md">
               <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-mint/70" /><span className="relative inline-flex size-2 rounded-full bg-mint" /></span>
               {t("hero_kicker")}
             </span>
-            <h1 className="font-display mt-5 text-[2.3rem] font-extrabold leading-[1.05] sm:text-6xl lg:text-[3.6rem]">{t("hero_title")}</h1>
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/75 sm:mt-6 sm:text-lg">{t("hero_sub")}</p>
-            <div className="mt-7 grid gap-3 sm:mt-9 sm:flex sm:flex-wrap">
-              <a href="#contact" className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-[15px] font-semibold text-terra shadow-lg shadow-black/20 transition hover:bg-sand">
+            <h1 className="font-display mt-4 text-[2.1rem] font-extrabold leading-[1.05] sm:text-6xl lg:text-[3.6rem]">{t("hero_title")}</h1>
+            <p className="mt-4 line-clamp-3 max-w-xl text-[15px] leading-relaxed sm:line-clamp-none text-white/75 sm:mt-6 sm:text-lg">{t("hero_sub")}</p>
+            <div className="mt-6 grid gap-2.5 sm:mt-9 sm:flex sm:flex-wrap">
+              <a href="#contact" className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-[15px] font-semibold text-terra shadow-lg sm:py-4 shadow-black/20 transition hover:bg-sand">
                 {t("cta_quote")}<ArrowRight className="size-4 transition group-hover:translate-x-0.5 rtl:-scale-x-100" />
               </a>
-              <a href="tel:+212601439975" className="group inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/80 px-7 py-[14px] text-[15px] font-semibold text-white transition hover:bg-white/10">
+              <a href="tel:+212601439975" className="group inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/80 px-7 py-3 sm:py-[14px] text-[15px] font-semibold text-white transition hover:bg-white/10">
                 <MessagesSquare className="size-4" />{t("free_consult")}<ArrowRight className="size-4 transition group-hover:translate-x-0.5 rtl:-scale-x-100" />
               </a>
-              <a href="#work" className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2 sm:py-4 text-[15px] font-semibold text-white/85 underline-offset-4 transition hover:text-white hover:underline">{t("cta_work")}</a>
+              <a href="#work" className="hidden items-center sm:inline-flex justify-center gap-2 rounded-full px-5 py-2 sm:py-4 text-[15px] font-semibold text-white/85 underline-offset-4 transition hover:text-white hover:underline">{t("cta_work")}</a>
             </div>
-            <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] font-medium text-white/80 sm:mt-10 sm:justify-start sm:text-sm">
+            <ul className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] font-medium text-white/80 sm:mt-10 sm:justify-start sm:text-sm">
               {["trust1", "trust2", "trust3"].map((k) => (
                 <li key={k} className="inline-flex items-center gap-2"><CircleCheck className="size-4 text-mint" />{t(k)}</li>
               ))}
             </ul>
           </div>
-          <div className="absolute end-4 top-4 flex items-center gap-3 max-lg:scale-90 max-lg:origin-top-right rtl:max-lg:origin-top-left lg:end-8 lg:top-auto lg:bottom-8 rounded-2xl border border-white/20 bg-white/10 p-3.5 pe-5 text-white shadow-xl backdrop-blur-xl lg:flex">
+          <div className="absolute end-8 hidden items-center gap-3 lg:flex bottom-8 rounded-2xl border border-white/20 bg-white/10 p-3.5 pe-5 text-white shadow-xl backdrop-blur-xl lg:flex">
             <span className="flex size-11 items-center justify-center rounded-xl bg-white text-terra"><BadgeCheck className="size-6" /></span>
             <div><div className="text-sm font-bold">{t("float1_t")}</div><div className="text-xs text-white/70">{t("float1_d")}</div></div>
           </div>
