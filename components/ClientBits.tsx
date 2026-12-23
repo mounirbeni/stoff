@@ -1,5 +1,5 @@
 "use client";
-import { useActionState, useRef, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { login, submitRequest } from "@/lib/actions";
 import { NEIGHBORHOODS, REQ_CATEGORIES, TRADES, URGENCIES } from "@/lib/dict";
@@ -31,6 +31,18 @@ export function QuoteForm({ t }: { t: Record<string, string> }) {
   const [step, setStep] = useState(1);
   const step1 = useRef<HTMLDivElement>(null);
   const top = useRef<HTMLFormElement>(null);
+  // "Request a quote" buttons on service cards carry data-service: preselect that service
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element | null)?.closest<HTMLAnchorElement>("a[data-service]");
+      if (!link) return;
+      setStep(1);
+      const sel = top.current?.querySelector<HTMLSelectElement>('select[name="service"]');
+      if (sel) sel.value = link.dataset.service ?? "";
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
   if (state?.ok) return <p className="rounded-xl bg-emerald-50 p-6 text-emerald-800">{t.sent_ok}</p>;
   const today = new Date().toISOString().slice(0, 10);
   const go = (n: number) => { setStep(n); top.current?.scrollIntoView({ behavior: "smooth", block: "start" }); };
