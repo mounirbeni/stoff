@@ -23,10 +23,11 @@ export default async function Home() {
         (SELECT id FROM photos WHERE job_id=j.id AND kind='gallery' ORDER BY id LIMIT 1) AS gallery_id
       FROM jobs j LEFT JOIN riads r ON r.id = j.riad_id
       WHERE j.is_public AND j.status = 'done' AND EXISTS (SELECT 1 FROM photos p WHERE p.job_id = j.id) ORDER BY j.scheduled_date DESC NULLS LAST, j.id DESC LIMIT 6`;
-    site = await db()`SELECT id, kind FROM photos WHERE job_id IS NULL AND (kind IN ('hero','about') OR kind LIKE 'trade\\_%')`;
+    site = await db()`SELECT id, kind FROM photos WHERE job_id IS NULL AND (kind IN ('hero','about','contact') OR kind LIKE 'trade\\_%')`;
   } catch { /* database not configured yet */ }
   const hero = site.find((p) => p.kind === "hero")?.id;
   const about = site.find((p) => p.kind === "about")?.id;
+  const contactPhoto = site.find((p) => p.kind === "contact")?.id;
   const tradePhotos = new Map<string, number>(site.filter((p) => p.kind.startsWith("trade_")).map((p) => [p.kind.slice(6), p.id]));
   const phoneDigits = brand.phone.replace(/\D/g, "");
   const nav = [["#services", "nav_services"], ["#about", "nav_about"], ["#work", "nav_work"], ["#contact", "nav_contact"]];
@@ -256,6 +257,10 @@ export default async function Home() {
               <p className="text-sm font-semibold text-mint">{t("nav_contact")}</p>
               <h2 className="font-display mt-3 text-4xl font-extrabold leading-[1.1] sm:text-5xl">{t("contact_title")}</h2>
               <p className="mt-4 max-w-md text-white/70">{t("cta_band_sub")}</p>
+              {contactPhoto && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={`/photo/${contactPhoto}`} alt={t("free_consult")} className="mt-8 aspect-[4/3] w-full rounded-3xl object-cover object-[50%_35%] shadow-xl ring-1 ring-white/15" />
+              )}
             </div>
             <ul className="space-y-3">
               {brand.phone && <ContactItem icon={<Phone className="size-5" />} label={t("call_us")} value={brand.phone} href={`tel:+${phoneDigits}`} ltr />}
