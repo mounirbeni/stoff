@@ -3,7 +3,7 @@ export type Locale = (typeof LOCALES)[number];
 export const LOCALE_NAMES: Record<Locale, string> = { fr: "Français", en: "English", ar: "العربية", es: "Español" };
 export const INTL_LOCALE: Record<Locale, string> = { fr: "fr-MA", en: "en-GB", ar: "ar-MA", es: "es-ES" };
 
-export const TECH_TRADES = ["plumbing", "electricity", "ac", "general", "renovation"] as const;
+export const TECH_TRADES = ["plumbing", "electricity", "ac", "general", "pool", "renovation"] as const;
 export const CRAFT_TRADES = ["zellige", "tadelakt", "carpentry", "painting", "masonry", "ironwork"] as const;
 export const TRADES = [...TECH_TRADES, ...CRAFT_TRADES] as const;
 export const JOB_STATUSES = ["pending", "in_progress", "done", "cancelled"] as const;
@@ -14,6 +14,7 @@ export const PRIORITIES = ["low", "normal", "high"] as const;
 export const INVOICE_STATUSES = ["draft", "sent", "paid"] as const;
 
 const en = {
+  trade_pool: "Pool & courtyard cleaning",
   nav_dashboard: "Dashboard", nav_jobs: "Jobs", nav_riads: "Clients", nav_invoices: "Invoices",
   nav_schedule: "Schedule", nav_team: "Team", nav_requests: "Requests", nav_site: "Public site",
   logout: "Log out", login: "Leader login", password: "Password", sign_in: "Sign in", wrong_password: "Wrong password",
@@ -54,6 +55,7 @@ const en = {
 type BaseKey = keyof typeof en;
 
 const fr: Record<BaseKey, string> = {
+  trade_pool: "Nettoyage piscines & patios",
   nav_dashboard: "Tableau de bord", nav_jobs: "Chantiers", nav_riads: "Clients", nav_invoices: "Factures",
   nav_schedule: "Planning", nav_team: "Équipe", nav_requests: "Demandes", nav_site: "Site public",
   logout: "Déconnexion", login: "Espace chef d'équipe", password: "Mot de passe", sign_in: "Se connecter", wrong_password: "Mot de passe incorrect",
@@ -93,6 +95,7 @@ const fr: Record<BaseKey, string> = {
 };
 
 const ar: Record<BaseKey, string> = {
+  trade_pool: "تنظيف المسابح والفناءات",
   nav_dashboard: "لوحة القيادة", nav_jobs: "الأشغال", nav_riads: "العملاء", nav_invoices: "الفواتير",
   nav_schedule: "الجدول", nav_team: "الفريق", nav_requests: "الطلبات", nav_site: "الموقع العام",
   logout: "خروج", login: "دخول القائد", password: "كلمة المرور", sign_in: "دخول", wrong_password: "كلمة المرور غير صحيحة",
@@ -132,6 +135,7 @@ const ar: Record<BaseKey, string> = {
 };
 
 const es: Record<BaseKey, string> = {
+  trade_pool: "Limpieza de piscinas y patios",
   nav_dashboard: "Panel", nav_jobs: "Trabajos", nav_riads: "Clientes", nav_invoices: "Facturas",
   nav_schedule: "Agenda", nav_team: "Equipo", nav_requests: "Solicitudes", nav_site: "Sitio público",
   logout: "Cerrar sesión", login: "Acceso del jefe", password: "Contraseña", sign_in: "Entrar", wrong_password: "Contraseña incorrecta",
@@ -173,6 +177,7 @@ const es: Record<BaseKey, string> = {
 
 
 const xen = {
+  trade_pool_d: "Pool cleaning, water treatment and courtyard upkeep.",
   city: "Marrakech", nbh_list: "Medina|Gueliz|Hivernage|Palmeraie|Agdal|Kasbah|Mellah|M'hamid|Targa|Massira|Daoudiate|Semlalia|Sidi Ghanem|Ourika Road|Fes Road|Amizmiz Road",
   trade_photos: "Service photos (Our services section)", swipe_hint: "Swipe to see more", tech_title: "Technical services", crafts_title: "Traditional crafts", place_name: "Property (riad, hotel, villa, company…)",
   trust1: "Free quote", trust2: "Digital follow-up", trust3: "Marrakech only", float1_t: "Project delivered", float1_d: "Before / after photos", float2_t: "Planned & supervised", cta_band_sub: "Tell us about your project — we visit, quote and plan the work.", see_all: "All trades", free_consult: "Free consultation", req_client: "Client", req_place: "Place", req_need: "Request", req_reopen: "Mark as new", f_category: "Type of place", cat_riad: "Riad", cat_hotel: "Hotel / guesthouse", cat_house: "House", cat_apartment: "Apartment", cat_villa: "Villa", cat_company: "Company / office", cat_restaurant: "Restaurant / café", cat_shop: "Shop", cat_other: "Other", f_place_name: "Place name", f_neighborhood: "Neighbourhood", f_address: "Address", f_service: "Service needed", svc_other: "Other / not sure", f_urgency: "Urgency", urg_urgent: "Urgent (today)", urg_week: "This week", urg_flexible: "Flexible", f_date: "Preferred visit date", f_message: "Describe the problem or the work", f_choose: "Choose…", f_contact_hint: "We call you back on this number.", f_step1: "Your need", f_step2: "Place & contact", f_next: "Next", f_back: "Back", f_step: "Step",
@@ -180,7 +185,7 @@ const xen = {
   before: "Before", after: "After", photos: "Photos", photo_before: "Before photos", photo_after: "After photos", photo_gallery: "Other photos",
   upload: "Add photo", uploading: "Uploading…", photos_hint: "Photos of jobs marked public appear in the portfolio on the public site.", no_photos: "No photos yet.",
   settings_title: "Site photos", hero_photo: "Main banner photo", about_photo: "About section photo", site_photos_hint: "Use wide, bright photos of your best work. They are resized automatically.",
-  stat1_v: "11", stat1_l: "specialised trades", stat2_v: "1", stat2_l: "single point of contact", stat3_v: "100%", stat3_l: "digital quotes & invoices", stat4_v: "Marrakech", stat4_l: "only",
+  stat1_v: "12", stat1_l: "specialised trades", stat2_v: "1", stat2_l: "single point of contact", stat3_v: "100%", stat3_l: "digital quotes & invoices", stat4_v: "Marrakech", stat4_l: "only",
   about_kicker: "About us", about_title: "A team of craftsmen, organised like a modern company",
   about_text: "We bring together qualified technicians and master artisans who work only in Marrakech — riads, hotels, houses, villas and businesses. Breakdowns, leaks, electrical faults, air conditioning… each call-out is planned, assigned to the right technician, followed up and documented — so owners and managers always know where things stand.",
   process_title: "How we work", step1_t: "Request", step1_d: "Tell us what you need by form, phone or WhatsApp.",
@@ -197,6 +202,7 @@ const xen = {
 };
 type ExtraKey = keyof typeof xen;
 const xfr: Record<ExtraKey, string> = {
+  trade_pool_d: "Nettoyage des piscines, traitement de l’eau et entretien des patios.",
   city: "Marrakech", nbh_list: "Médina|Guéliz|Hivernage|Palmeraie|Agdal|Kasbah|Mellah|M’hamid|Targa|Massira|Daoudiate|Semlalia|Sidi Ghanem|Route de l’Ourika|Route de Fès|Route d’Amizmiz",
   trade_photos: "Photos des services (section Nos services)", swipe_hint: "Faites glisser pour voir plus", tech_title: "Services techniques", crafts_title: "Artisanat traditionnel", place_name: "Lieu (riad, hôtel, villa, entreprise…)",
   trust1: "Devis gratuit", trust2: "Suivi digital", trust3: "Marrakech uniquement", float1_t: "Projet livré", float1_d: "Photos avant / après", float2_t: "Planifié & encadré", cta_band_sub: "Parlez-nous de votre projet — nous visitons, chiffrons et planifions les travaux.", see_all: "Tous les métiers", free_consult: "Consultation gratuite", req_client: "Client", req_place: "Lieu", req_need: "Demande", req_reopen: "Remettre en nouveau", f_category: "Type de lieu", cat_riad: "Riad", cat_hotel: "Hôtel / maison d’hôtes", cat_house: "Maison", cat_apartment: "Appartement", cat_villa: "Villa", cat_company: "Entreprise / bureau", cat_restaurant: "Restaurant / café", cat_shop: "Commerce", cat_other: "Autre", f_place_name: "Nom du lieu", f_neighborhood: "Quartier", f_address: "Adresse", f_service: "Service souhaité", svc_other: "Autre / je ne sais pas", f_urgency: "Urgence", urg_urgent: "Urgent (aujourd’hui)", urg_week: "Cette semaine", urg_flexible: "Flexible", f_date: "Date de visite souhaitée", f_message: "Décrivez le problème ou les travaux", f_choose: "Choisir…", f_contact_hint: "Nous vous rappelons sur ce numéro.", f_step1: "Votre besoin", f_step2: "Lieu & contact", f_next: "Suivant", f_back: "Retour", f_step: "Étape",
@@ -204,7 +210,7 @@ const xfr: Record<ExtraKey, string> = {
   before: "Avant", after: "Après", photos: "Photos", photo_before: "Photos avant", photo_after: "Photos après", photo_gallery: "Autres photos",
   upload: "Ajouter une photo", uploading: "Envoi…", photos_hint: "Les photos des chantiers publics apparaissent dans les réalisations du site.", no_photos: "Aucune photo.",
   settings_title: "Photos du site", hero_photo: "Photo de la bannière principale", about_photo: "Photo de la section À propos", site_photos_hint: "Utilisez des photos larges et lumineuses de vos plus beaux travaux. Elles sont redimensionnées automatiquement.",
-  stat1_v: "11", stat1_l: "métiers spécialisés", stat2_v: "1", stat2_l: "interlocuteur unique", stat3_v: "100%", stat3_l: "devis & factures numériques", stat4_v: "Marrakech", stat4_l: "uniquement",
+  stat1_v: "12", stat1_l: "métiers spécialisés", stat2_v: "1", stat2_l: "interlocuteur unique", stat3_v: "100%", stat3_l: "devis & factures numériques", stat4_v: "Marrakech", stat4_l: "uniquement",
   about_kicker: "Qui sommes-nous", about_title: "Une équipe d'artisans, organisée comme une entreprise moderne",
   about_text: "Nous réunissons des techniciens qualifiés et des maîtres artisans qui travaillent uniquement à Marrakech — riads, hôtels, maisons, villas et entreprises. Pannes, fuites, défauts électriques, climatisation… chaque intervention est planifiée, confiée au bon technicien, suivie et documentée — pour que propriétaires et gérants sachent toujours où en sont les travaux.",
   process_title: "Notre méthode", step1_t: "Demande", step1_d: "Décrivez votre besoin par formulaire, téléphone ou WhatsApp.",
@@ -220,6 +226,7 @@ const xfr: Record<ExtraKey, string> = {
   trade_ac_d: "Installation et entretien de climatiseurs.", trade_general_d: "Chauffe-eau, pompes, maintenance préventive et dépannage d'urgence.", trade_renovation_d: "Rénovation complète ou partielle de riads, appartements, villas et locaux — une seule équipe pour tous les corps de métier, de l’étude à la livraison.",
 };
 const xar: Record<ExtraKey, string> = {
+  trade_pool_d: "تنظيف المسابح ومعالجة الماء والعناية بالفناءات.",
   city: "مراكش", nbh_list: "المدينة القديمة|جليز|الحي الشتوي|النخيل|أكدال|القصبة|الملاح|المحاميد|تاركة|المسيرة|الداوديات|سملالية|سيدي غانم|طريق أوريكا|طريق فاس|طريق أمزميز",
   trade_photos: "صور الخدمات (قسم خدماتنا)", swipe_hint: "اسحب لرؤية المزيد", tech_title: "الخدمات التقنية", crafts_title: "الحِرف التقليدية", place_name: "المكان (رياض، فندق، فيلا، شركة…)",
   trust1: "عرض سعر مجاني", trust2: "متابعة رقمية", trust3: "مراكش فقط", float1_t: "مشروع منجز", float1_d: "صور قبل / بعد", float2_t: "مبرمج ومؤطَّر", cta_band_sub: "حدّثنا عن مشروعك — نعاين، نقدّم عرض السعر، ونبرمج الأشغال.", see_all: "كل الحِرف", free_consult: "استشارة مجانية", req_client: "الزبون", req_place: "المكان", req_need: "الطلب", req_reopen: "إرجاعه كجديد", f_category: "نوع المكان", cat_riad: "رياض", cat_hotel: "فندق / دار ضيافة", cat_house: "منزل", cat_apartment: "شقة", cat_villa: "فيلا", cat_company: "شركة / مكتب", cat_restaurant: "مطعم / مقهى", cat_shop: "محل تجاري", cat_other: "أخرى", f_place_name: "اسم المكان", f_neighborhood: "الحي", f_address: "العنوان", f_service: "الخدمة المطلوبة", svc_other: "أخرى / لا أعرف", f_urgency: "الاستعجال", urg_urgent: "مستعجل (اليوم)", urg_week: "هذا الأسبوع", urg_flexible: "مرن", f_date: "تاريخ الزيارة المفضل", f_message: "صف المشكل أو الأشغال المطلوبة", f_choose: "اختر…", f_contact_hint: "سنتصل بك على هذا الرقم.", f_step1: "احتياجك", f_step2: "المكان والتواصل", f_next: "التالي", f_back: "رجوع", f_step: "الخطوة",
@@ -227,7 +234,7 @@ const xar: Record<ExtraKey, string> = {
   before: "قبل", after: "بعد", photos: "الصور", photo_before: "صور قبل", photo_after: "صور بعد", photo_gallery: "صور أخرى",
   upload: "إضافة صورة", uploading: "جارٍ الرفع…", photos_hint: "صور الأشغال المعروضة للعموم تظهر في معرض الأعمال على الموقع.", no_photos: "لا توجد صور.",
   settings_title: "صور الموقع", hero_photo: "صورة اللافتة الرئيسية", about_photo: "صورة قسم من نحن", site_photos_hint: "استعمل صورًا عريضة ومضيئة لأجمل أعمالكم. يتم تصغيرها تلقائيًا.",
-  stat1_v: "11", stat1_l: "حِرف متخصصة", stat2_v: "1", stat2_l: "محاور واحد", stat3_v: "100%", stat3_l: "عروض وفواتير رقمية", stat4_v: "مراكش", stat4_l: "فقط",
+  stat1_v: "12", stat1_l: "حِرف متخصصة", stat2_v: "1", stat2_l: "محاور واحد", stat3_v: "100%", stat3_l: "عروض وفواتير رقمية", stat4_v: "مراكش", stat4_l: "فقط",
   about_kicker: "من نحن", about_title: "فريق من الحرفيين، منظّم كشركة حديثة",
   about_text: "نجمع تقنيين مؤهلين ومعلّمين حرفيين يعملون حصريًا في مراكش — رياضات، فنادق، منازل، فيلات وشركات. أعطال، تسربات، مشاكل كهربائية، تكييف… كل تدخّل يُبرمج ويُسند إلى التقني المناسب ويُتابع ويُوثّق — حتى يعرف الملاك والمسيّرون دائمًا أين وصلت الأشغال.",
   process_title: "طريقة عملنا", step1_t: "الطلب", step1_d: "أخبرنا باحتياجك عبر النموذج أو الهاتف أو واتساب.",
@@ -243,6 +250,7 @@ const xar: Record<ExtraKey, string> = {
   trade_ac_d: "تركيب وصيانة المكيفات.", trade_general_d: "سخانات الماء، المضخات، صيانة وقائية وتدخلات مستعجلة.", trade_renovation_d: "ترميم وتجديد كلي أو جزئي للرياضات والشقق والفيلات والمحلات — فريق واحد لكل الحِرف، من الدراسة إلى التسليم.",
 };
 const xes: Record<ExtraKey, string> = {
+  trade_pool_d: "Limpieza de piscinas, tratamiento del agua y cuidado de patios.",
   city: "Marrakech", nbh_list: "Medina|Gueliz|Hivernage|Palmeraie|Agdal|Kasbah|Mellah|M'hamid|Targa|Massira|Daoudiate|Semlalia|Sidi Ghanem|Carretera de Ourika|Carretera de Fez|Carretera de Amizmiz",
   trade_photos: "Fotos de los servicios (sección Nuestros servicios)", swipe_hint: "Deslice para ver más", tech_title: "Servicios técnicos", crafts_title: "Artesanía tradicional", place_name: "Lugar (riad, hotel, villa, empresa…)",
   trust1: "Presupuesto gratis", trust2: "Seguimiento digital", trust3: "Solo Marrakech", float1_t: "Proyecto entregado", float1_d: "Fotos antes / después", float2_t: "Planificado y supervisado", cta_band_sub: "Cuéntenos su proyecto: visitamos, presupuestamos y planificamos la obra.", see_all: "Todos los oficios", free_consult: "Consulta gratuita", req_client: "Cliente", req_place: "Lugar", req_need: "Solicitud", req_reopen: "Marcar como nuevo", f_category: "Tipo de lugar", cat_riad: "Riad", cat_hotel: "Hotel / casa de huéspedes", cat_house: "Casa", cat_apartment: "Apartamento", cat_villa: "Villa", cat_company: "Empresa / oficina", cat_restaurant: "Restaurante / café", cat_shop: "Tienda", cat_other: "Otro", f_place_name: "Nombre del lugar", f_neighborhood: "Barrio", f_address: "Dirección", f_service: "Servicio deseado", svc_other: "Otro / no lo sé", f_urgency: "Urgencia", urg_urgent: "Urgente (hoy)", urg_week: "Esta semana", urg_flexible: "Flexible", f_date: "Fecha de visita preferida", f_message: "Describa el problema o la obra", f_choose: "Elegir…", f_contact_hint: "Le llamamos a este número.", f_step1: "Su necesidad", f_step2: "Lugar y contacto", f_next: "Siguiente", f_back: "Atrás", f_step: "Paso",
@@ -250,7 +258,7 @@ const xes: Record<ExtraKey, string> = {
   before: "Antes", after: "Después", photos: "Fotos", photo_before: "Fotos antes", photo_after: "Fotos después", photo_gallery: "Otras fotos",
   upload: "Añadir foto", uploading: "Subiendo…", photos_hint: "Las fotos de los trabajos públicos aparecen en el portafolio del sitio.", no_photos: "Sin fotos.",
   settings_title: "Fotos del sitio", hero_photo: "Foto del banner principal", about_photo: "Foto de la sección Nosotros", site_photos_hint: "Use fotos amplias y luminosas de sus mejores trabajos. Se redimensionan automáticamente.",
-  stat1_v: "11", stat1_l: "oficios especializados", stat2_v: "1", stat2_l: "interlocutor único", stat3_v: "100%", stat3_l: "presupuestos y facturas digitales", stat4_v: "Marrakech", stat4_l: "solamente",
+  stat1_v: "12", stat1_l: "oficios especializados", stat2_v: "1", stat2_l: "interlocutor único", stat3_v: "100%", stat3_l: "presupuestos y facturas digitales", stat4_v: "Marrakech", stat4_l: "solamente",
   about_kicker: "Quiénes somos", about_title: "Un equipo de artesanos, organizado como una empresa moderna",
   about_text: "Reunimos técnicos cualificados y maestros artesanos que trabajan solo en Marrakech: riads, hoteles, casas, villas y empresas. Averías, fugas, fallos eléctricos, climatización… cada intervención se planifica, se asigna al técnico adecuado, se supervisa y se documenta, para que propietarios y gerentes sepan siempre en qué punto están las obras.",
   process_title: "Cómo trabajamos", step1_t: "Solicitud", step1_d: "Cuéntenos su necesidad por formulario, teléfono o WhatsApp.",

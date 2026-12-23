@@ -137,10 +137,10 @@ export default async function Home() {
                 const wide = tr === "renovation";
                 const img = tradePhotos.get(tr) ?? (wide ? tradePhotos.get("masonry") : undefined);
                 return (
-                  <article key={tr} className={`group relative isolate flex shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl text-white lg:w-auto ${big ? "aspect-[3/4] w-[80%] p-5 sm:w-[45%]" : "aspect-[4/5] w-[62%] p-4 sm:w-[36%] lg:aspect-[16/9]"} ${wide ? "lg:col-span-4 lg:aspect-[16/5] lg:p-8" : ""}`}>
+                  <article key={tr} className={`group relative isolate flex shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl text-white lg:w-auto ${big ? "aspect-[3/4] w-[80%] p-5 sm:w-[45%]" : "aspect-[4/5] w-[62%] p-4 sm:w-[36%] lg:aspect-[16/9]"} ${wide ? "lg:col-span-3 lg:aspect-auto lg:p-8" : ""}`}>
                     {img ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={`/photo/${img}`} alt={t("trade_" + tr)} className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                      <img src={`/photo/${img}`} alt={t("trade_" + tr)} style={{ objectPosition: tr === "painting" ? "50% 36%" : undefined }} className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                     ) : <div className="mesh grid-lines absolute inset-0 -z-20" />}
                     <div className="absolute inset-0 -z-10 bg-terra/30 mix-blend-multiply" />
                     <div className="absolute inset-0 -z-10 bg-gradient-to-t from-cedar/95 via-cedar/35 to-transparent" />
