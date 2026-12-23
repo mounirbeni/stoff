@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   applicationName: NAME,
   alternates: { canonical: "/" },
+  verification: { google: "jGlphFcmGNpeQg5IdzUxNKA4qKwC0GA6bFxaHnES_B0" },
   openGraph: {
     type: "website", url: "/", siteName: NAME, locale: "fr_MA", alternateLocale: ["ar_MA", "en_GB", "es_ES"],
     title: `${NAME} — Maintenance & dépannage à Marrakech`, description: DESCRIPTION,
