@@ -252,17 +252,26 @@ export default async function Home() {
       {/* CTA + contact */}
       <section id="contact" className="scroll-mt-24 px-4 pb-24">
         <div className="mesh grid-lines mx-auto grid max-w-6xl gap-10 overflow-hidden rounded-[2.5rem] p-6 text-white sm:p-12 lg:grid-cols-2">
-          <div className="flex flex-col justify-between gap-10">
-            <div>
+          <div className="relative isolate -m-2 flex min-h-[620px] flex-col justify-between gap-10 overflow-hidden rounded-[2rem] p-6 ring-1 ring-white/10 sm:-m-4 sm:p-8">
+            {contactPhoto && (
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/photo/${contactPhoto}`} alt={t("free_consult")} className="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_40%]" />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-b from-cedar via-cedar/15 via-50% to-cedar" />
+              </>
+            )}
+            <div className="[text-shadow:0_2px_14px_rgba(0,0,0,0.55)]">
               <p className="text-sm font-semibold text-mint">{t("nav_contact")}</p>
               <h2 className="font-display mt-3 text-4xl font-extrabold leading-[1.1] sm:text-5xl">{t("contact_title")}</h2>
               <p className="mt-4 max-w-md text-white/70">{t("cta_band_sub")}</p>
-              {contactPhoto && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={`/photo/${contactPhoto}`} alt={t("free_consult")} className="mt-8 aspect-[4/3] w-full rounded-3xl object-cover object-[50%_35%] shadow-xl ring-1 ring-white/15" />
-              )}
             </div>
             <ul className="space-y-3">
+              <li>
+                <a href="tel:+212601439975" className="group flex items-center justify-between gap-3 rounded-2xl bg-white px-5 py-3.5 font-semibold text-terra transition hover:bg-sand">
+                  <span className="flex items-center gap-2"><MessagesSquare className="size-5" />{t("free_consult")}</span>
+                  <ArrowRight className="size-4 transition group-hover:translate-x-0.5 rtl:-scale-x-100" />
+                </a>
+              </li>
               {brand.phone && <ContactItem icon={<Phone className="size-5" />} label={t("call_us")} value={brand.phone} href={`tel:+${phoneDigits}`} ltr />}
               {brand.phone && <ContactItem icon={<MessageCircle className="size-5" />} label={t("whatsapp")} value={brand.phone} href={`https://wa.me/${phoneDigits}`} ltr />}
               {brand.email && <ContactItem icon={<Mail className="size-5" />} label={t("write_us")} value={brand.email} href={`mailto:${brand.email}`} ltr />}
