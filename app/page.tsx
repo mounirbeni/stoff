@@ -137,7 +137,7 @@ export default async function Home() {
                 const wide = tr === "pool";
                 const img = tradePhotos.get(tr) ?? (tr === "renovation" ? tradePhotos.get("masonry") : undefined);
                 return (
-                  <article key={tr} className={`group relative isolate flex shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl text-white lg:w-auto ${big ? "aspect-[3/4] w-[80%] p-5 sm:w-[45%]" : "aspect-[4/5] w-[62%] p-4 sm:w-[36%] lg:aspect-[16/9]"} ${wide ? "lg:col-span-3 lg:aspect-auto lg:p-8" : ""}`}>
+                  <article key={tr} className={`group relative isolate flex shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl text-white lg:w-auto ${big ? "aspect-[3/4] w-[80%] p-5 sm:w-[45%]" : "aspect-[4/5] w-[62%] p-4 sm:w-[36%]"} ${wide ? "lg:col-span-3 lg:aspect-auto lg:h-[560px] lg:p-8" : ""} ${tr === "renovation" ? "lg:aspect-auto" : ""}`}>
                     {img ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={`/photo/${img}`} alt={t("trade_" + tr)} style={{ objectPosition: tr === "painting" ? "50% 36%" : tr === "pool" ? "50% 58%" : undefined }} className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
@@ -183,7 +183,7 @@ export default async function Home() {
           <div className="grid grid-cols-2 gap-4 lg:col-span-2 lg:grid-cols-4">
             {[1, 2, 3, 4].map((i) => (
               <div key={i} className={`min-w-0 rounded-3xl p-5 sm:p-6 ${i === 1 ? "bg-terra text-white" : "border border-ink/5 bg-white"}`}>
-                <div className={`font-display font-extrabold ${t(`stat${i}_v`).length > 6 ? "text-[1.4rem] sm:text-4xl" : "text-4xl"}`}>{t(`stat${i}_v`)}</div>
+                <div className={`font-display font-extrabold ${t(`stat${i}_v`).length > 6 ? "text-[1.4rem] sm:text-4xl lg:text-2xl" : "text-4xl"}`}>{t(`stat${i}_v`)}</div>
                 <div className={`mt-2 text-sm ${i === 1 ? "text-white/75" : "text-ink/55"}`}>{t(`stat${i}_l`)}</div>
               </div>
             ))}
