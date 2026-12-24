@@ -25,6 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: NAME,
     keywords: ["Marrakech", "plombier Marrakech", "électricien Marrakech", "climatisation Marrakech", "maintenance riad", "dépannage Marrakech", "STE BOUADI"],
     alternates: { canonical: "/" },
+    verification: { google: "jGlphFcmGNpeQg5IdzUxNKA4qKwC0GA6bFxaHnES_B0" },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
     openGraph: { type: "website", url: "/", siteName: NAME, locale: m.og, title: m.title, description: m.description },
     twitter: { card: "summary_large_image", title: m.title, description: m.description },
