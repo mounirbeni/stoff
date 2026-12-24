@@ -5,6 +5,7 @@ import { db, type Row } from "@/lib/db";
 import { CRAFT_TRADES, DICTS, TECH_TRADES, TRADES } from "@/lib/dict";
 import { brand } from "@/lib/brand";
 import { SITE_URL } from "@/lib/site";
+import { KEYWORDS, TOPICS } from "@/lib/keywords";
 import LangSwitcher from "@/components/LangSwitcher";
 import { QuoteForm } from "@/components/ClientBits";
 import TradeIcon from "@/components/TradeIcon";
@@ -355,6 +356,9 @@ function jsonLd(brand: { name: string; phone?: string; email?: string }, t: (k: 
         address: { "@type": "PostalAddress", streetAddress: "Massira 3", addressLocality: "Marrakech", postalCode: "40000", addressRegion: "Marrakech-Safi", addressCountry: "MA" },
         areaServed: { "@type": "City", name: "Marrakech" },
         knowsLanguage: ["ar", "fr", "en", "es"],
+        keywords: KEYWORDS.join(", "),
+        knowsAbout: [...TOPICS.fr, ...TOPICS.ar, ...TOPICS.en, ...TOPICS.es],
+        alternateName: ["Ste Bouadi", "Bouadi", "STE BOUADI Marrakech"],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: t("services_title"),

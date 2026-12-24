@@ -3,6 +3,7 @@ import { IBM_Plex_Sans_Arabic, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { getT } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
+import { KEYWORDS } from "@/lib/keywords";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600", "700"], variable: "--font-arabic", display: "swap" });
@@ -23,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: m.title, template: `%s — ${NAME}` },
     description: m.description,
     applicationName: NAME,
-    keywords: ["Marrakech", "plombier Marrakech", "électricien Marrakech", "climatisation Marrakech", "maintenance riad", "dépannage Marrakech", "STE BOUADI"],
+    keywords: KEYWORDS,
     alternates: { canonical: "/" },
     verification: { google: "jGlphFcmGNpeQg5IdzUxNKA4qKwC0GA6bFxaHnES_B0" },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
