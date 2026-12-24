@@ -4,6 +4,7 @@ import { getT } from "@/lib/i18n";
 import { db, type Row } from "@/lib/db";
 import { CRAFT_TRADES, DICTS, TECH_TRADES, TRADES } from "@/lib/dict";
 import { brand } from "@/lib/brand";
+import { SITE_URL } from "@/lib/site";
 import LangSwitcher from "@/components/LangSwitcher";
 import { QuoteForm } from "@/components/ClientBits";
 import TradeIcon from "@/components/TradeIcon";
@@ -34,6 +35,7 @@ export default async function Home() {
 
   return (
     <div className="overflow-x-clip bg-white text-ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(brand, t, locale, hero)).replace(/</g, "\\u003c") }} />
       {/* Floating navbar */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/5 bg-white/95 px-4 shadow-sm shadow-ink/5 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3">
@@ -63,7 +65,7 @@ export default async function Home() {
         <div className="relative isolate mx-auto flex max-w-7xl lg:min-h-[700px] items-end overflow-hidden rounded-[2rem] bg-cedar text-white sm:rounded-[2.5rem] lg:items-center">
           {hero && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={`/photo/${hero}`} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover max-lg:h-[50%] max-lg:object-[22%_60%] max-lg:[mask-image:linear-gradient(to_bottom,black_60%,transparent)] lg:object-[35%_center] lg:-scale-x-100 lg:rtl:scale-x-100" />
+            <img src={`/photo/${hero}`} alt={t("hero_title")} fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover max-lg:h-[50%] max-lg:object-[22%_60%] max-lg:[mask-image:linear-gradient(to_bottom,black_60%,transparent)] lg:object-[35%_center] lg:-scale-x-100 lg:rtl:scale-x-100" />
           )}
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-cedar from-40% via-cedar/30 via-55% to-cedar/0 to-70% lg:bg-gradient-to-r lg:from-cedar lg:via-cedar/75 lg:to-transparent rtl:lg:bg-gradient-to-l" />
           <div className="w-full px-5 pt-44 pb-7 sm:px-12 sm:pt-72 lg:max-w-[52%] lg:py-16">
@@ -132,7 +134,7 @@ export default async function Home() {
                   <article key={tr} className={`group relative isolate flex shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl text-white lg:w-auto ${big ? "aspect-[3/4] w-[80%] p-5 sm:w-[45%]" : "aspect-[4/5] w-[62%] p-4 sm:w-[36%]"} ${wide ? "lg:col-span-3 lg:aspect-auto lg:h-[560px] lg:p-8" : ""} ${tr === "renovation" ? "lg:aspect-auto" : ""}`}>
                     {img ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={`/photo/${img}`} alt={t("trade_" + tr)} style={{ objectPosition: tr === "painting" ? "50% 36%" : tr === "pool" ? "50% 58%" : undefined }} className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                      <img src={`/photo/${img}`} loading="lazy" decoding="async" alt={t("trade_" + tr)} style={{ objectPosition: tr === "painting" ? "50% 36%" : tr === "pool" ? "50% 58%" : undefined }} className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                     ) : <div className="mesh grid-lines absolute inset-0 -z-20" />}
                     <div className="absolute inset-0 -z-10 bg-terra/30 mix-blend-multiply" />
                     <div className="absolute inset-0 -z-10 bg-gradient-to-t from-cedar/95 via-cedar/35 to-transparent" />
@@ -159,7 +161,7 @@ export default async function Home() {
           <div className="relative min-h-96 overflow-hidden rounded-3xl lg:row-span-2">
             {about ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={`/photo/${about}`} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              <img src={`/photo/${about}`} loading="lazy" decoding="async" alt={t("about_title")} className="absolute inset-0 h-full w-full object-cover" />
             ) : <div className="mesh grid-lines absolute inset-0" />}
             {about && <div className="absolute inset-0 bg-terra/25 mix-blend-multiply" />}
             <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-white/85 p-4 backdrop-blur-xl">
@@ -218,7 +220,7 @@ export default async function Home() {
                         <BeforeAfter before={`/photo/${w.before_id}`} after={`/photo/${w.after_id}`} beforeLabel={t("before")} afterLabel={t("after")} />
                       ) : single ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={`/photo/${single}`} alt={w.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                        <img src={`/photo/${single}`} loading="lazy" decoding="async" alt={w.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                       ) : (
                         <div className="mesh grid-lines flex h-full items-center justify-center text-white/70"><TradeIcon trade={w.trade} className="size-14" /></div>
                       )}
@@ -241,13 +243,31 @@ export default async function Home() {
       </section>
 
       {/* CTA + contact */}
+      {/* FAQ */}
+      <section id="faq" className="scroll-mt-24 px-4 pb-24">
+        <div className="mx-auto max-w-3xl">
+          <Heading kicker={t("faq_kicker")} title={t("faq_title")} />
+          <div className="mt-10 divide-y divide-ink/10 rounded-3xl border border-ink/10 bg-white">
+            {FAQ_IDS.map((i) => (
+              <details key={i} className="group px-6 py-5 [&_summary::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink">
+                  <h3 className="text-base">{t(`faq${i}_q`)}</h3>
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-sand text-terra transition group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-ink/65">{t(`faq${i}_a`)}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="contact" className="scroll-mt-24 px-4 pb-24">
         <div className="mesh grid-lines mx-auto grid max-w-6xl gap-10 overflow-hidden rounded-[2.5rem] p-6 text-white sm:p-12 lg:grid-cols-2">
           <div className="relative isolate -m-2 flex min-h-[620px] flex-col justify-between gap-10 overflow-hidden rounded-[2rem] p-6 ring-1 ring-white/10 sm:-m-4 sm:p-8">
             {contactPhoto && (
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/photo/${contactPhoto}`} alt={t("free_consult")} className="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_40%]" />
+                <img src={`/photo/${contactPhoto}`} loading="lazy" decoding="async" alt={t("free_consult")} className="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_40%]" />
                 <div className="absolute inset-0 -z-10 bg-gradient-to-b from-cedar via-cedar/15 via-50% to-cedar" />
               </>
             )}
@@ -312,4 +332,41 @@ function ContactItem({ icon, label, value, href, ltr }: { icon: React.ReactNode;
     </>
   );
   return <li>{href ? <a href={href} className="flex items-center gap-4 rounded-2xl p-1 transition hover:bg-white/5">{body}</a> : <div className="flex items-center gap-4 p-1">{body}</div>}</li>;
+}
+
+const FAQ_IDS = [1, 2, 3, 4, 5, 6] as const;
+
+// Structured data for search engines and AI answer engines (LocalBusiness + services + FAQ)
+function jsonLd(brand: { name: string; phone?: string; email?: string }, t: (k: string) => string, locale: string, hero?: number) {
+  const id = `${SITE_URL}/#business`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["HomeAndConstructionBusiness", "Plumber", "Electrician", "HVACBusiness"],
+        "@id": id,
+        name: brand.name,
+        url: SITE_URL,
+        logo: `${SITE_URL}/apple-icon.png`,
+        image: hero ? `${SITE_URL}/photo/${hero}` : `${SITE_URL}/opengraph-image.jpg`,
+        description: t("hero_sub"),
+        ...(brand.phone ? { telephone: brand.phone } : {}),
+        ...(brand.email ? { email: brand.email } : {}),
+        address: { "@type": "PostalAddress", streetAddress: "Massira 3", addressLocality: "Marrakech", postalCode: "40000", addressRegion: "Marrakech-Safi", addressCountry: "MA" },
+        areaServed: { "@type": "City", name: "Marrakech" },
+        knowsLanguage: ["ar", "fr", "en", "es"],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: t("services_title"),
+          itemListElement: TRADES.map((tr) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: t("trade_" + tr), description: t(`trade_${tr}_d`), areaServed: "Marrakech", provider: { "@id": id } } })),
+        },
+      },
+      { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: brand.name, inLanguage: locale, publisher: { "@id": id } },
+      {
+        "@type": "FAQPage",
+        inLanguage: locale,
+        mainEntity: FAQ_IDS.map((i) => ({ "@type": "Question", name: t(`faq${i}_q`), acceptedAnswer: { "@type": "Answer", text: t(`faq${i}_a`) } })),
+      },
+    ],
+  };
 }

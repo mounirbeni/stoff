@@ -8,20 +8,29 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakart
 const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600", "700"], variable: "--font-arabic", display: "swap" });
 
 const NAME = process.env.BRAND_NAME || "STE BOUADI";
-const DESCRIPTION = "Technical maintenance and repairs in Marrakech — plumbing, electricity, air conditioning — for riads, hotels, houses, villas and businesses. Traditional crafts too.";
+const META = {
+  fr: { title: `${NAME} — Plombier, électricien & climatisation à Marrakech`, description: "Maintenance et dépannage technique à Marrakech : plomberie, électricité, climatisation, chauffe-eau, piscines et rénovation pour riads, hôtels, maisons, villas et entreprises. Devis gratuit.", og: "fr_MA" },
+  ar: { title: `${NAME} — ترصيص وكهرباء وتكييف في مراكش`, description: "صيانة وإصلاح تقني في مراكش: الترصيص والكهرباء والتكييف وسخانات الماء والمسابح والتجديد للرياضات والفنادق والمنازل والفيلات والشركات. عرض سعر مجاني.", og: "ar_MA" },
+  en: { title: `${NAME} — Plumber, electrician & air conditioning in Marrakech`, description: "Technical maintenance and repairs in Marrakech: plumbing, electricity, air conditioning, water heaters, pools and renovation for riads, hotels, houses, villas and businesses. Free quote.", og: "en_GB" },
+  es: { title: `${NAME} — Fontanero, electricista y climatización en Marrakech`, description: "Mantenimiento y reparaciones técnicas en Marrakech: fontanería, electricidad, climatización, calentadores, piscinas y renovación para riads, hoteles, casas, villas y empresas. Presupuesto gratis.", og: "es_ES" },
+} as const;
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: NAME,
-  description: DESCRIPTION,
-  applicationName: NAME,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website", url: "/", siteName: NAME, locale: "fr_MA", alternateLocale: ["ar_MA", "en_GB", "es_ES"],
-    title: `${NAME} — Maintenance & dépannage à Marrakech`, description: DESCRIPTION,
-  },
-  twitter: { card: "summary_large_image", title: NAME, description: DESCRIPTION },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await getT();
+  const m = META[locale as keyof typeof META] ?? META.fr;
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: m.title, template: `%s — ${NAME}` },
+    description: m.description,
+    applicationName: NAME,
+    keywords: ["Marrakech", "plombier Marrakech", "électricien Marrakech", "climatisation Marrakech", "maintenance riad", "dépannage Marrakech", "STE BOUADI"],
+    alternates: { canonical: "/" },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+    openGraph: { type: "website", url: "/", siteName: NAME, locale: m.og, title: m.title, description: m.description },
+    twitter: { card: "summary_large_image", title: m.title, description: m.description },
+    other: { "geo.region": "MA-MAR", "geo.placename": "Marrakech" },
+  };
+}
 
 export const viewport: Viewport = { themeColor: "#006233", colorScheme: "only light" };
 

@@ -177,6 +177,13 @@ const es: Record<BaseKey, string> = {
 
 
 const xen = {
+  faq_kicker: 'FAQ', faq_title: 'Frequently asked questions',
+  faq1_q: 'What services does STE BOUADI offer in Marrakech?', faq1_a: 'Plumbing, electricity, air conditioning, water heaters and pumps, general maintenance, pool and courtyard cleaning and renovation — plus traditional crafts: zellige, tadelakt, cedar woodwork, painting, masonry and wrought ironwork.',
+  faq2_q: 'Which areas do you cover?', faq2_a: 'Marrakech only: the Medina, Gueliz, Hivernage, Massira and the other neighbourhoods of the city — for riads, hotels, houses, villas and businesses.',
+  faq3_q: 'Is the quote free?', faq3_a: 'Yes. The quote is free: describe your need in the online form, by phone or on WhatsApp, and we reply quickly.',
+  faq4_q: 'Do you handle emergencies?', faq4_a: 'Yes. For a leak, a power failure or another urgent breakdown, call us or choose “Urgent (today)” in the request form.',
+  faq5_q: 'How do I request a technician?', faq5_a: 'Fill in the quote form on this page, call +212 667 628508 or send a WhatsApp message. We plan the visit and keep you informed until the work is finished.',
+  faq6_q: 'Do I get an invoice?', faq6_a: 'Yes. Every job is documented and comes with a clear digital quote and invoice.',
   trade_pool_d: "Pool cleaning, water treatment and courtyard upkeep.",
   city: "Marrakech", nbh_list: "Medina|Gueliz|Hivernage|Palmeraie|Agdal|Kasbah|Mellah|M'hamid|Targa|Massira|Daoudiate|Semlalia|Sidi Ghanem|Ourika Road|Fes Road|Amizmiz Road",
   trade_photos: "Service photos (Our services section)", swipe_hint: "Swipe to see more", tech_title: "Technical services", crafts_title: "Traditional crafts", place_name: "Property (riad, hotel, villa, company…)",
@@ -202,6 +209,13 @@ const xen = {
 };
 type ExtraKey = keyof typeof xen;
 const xfr: Record<ExtraKey, string> = {
+  faq_kicker: 'FAQ', faq_title: 'Questions fréquentes',
+  faq1_q: 'Quels services propose STE BOUADI à Marrakech ?', faq1_a: 'Plomberie, électricité, climatisation, chauffe-eau et pompes, maintenance générale, nettoyage de piscines et patios et rénovation — ainsi que l’artisanat traditionnel : zellige, tadelakt, bois de cèdre, peinture, maçonnerie et ferronnerie d’art.',
+  faq2_q: 'Quelles zones couvrez-vous ?', faq2_a: 'Marrakech uniquement : la Médina, Guéliz, l’Hivernage, Massira et les autres quartiers de la ville — pour les riads, hôtels, maisons, villas et entreprises.',
+  faq3_q: 'Le devis est-il gratuit ?', faq3_a: 'Oui. Le devis est gratuit : décrivez votre besoin dans le formulaire en ligne, par téléphone ou sur WhatsApp, et nous répondons rapidement.',
+  faq4_q: 'Intervenez-vous en urgence ?', faq4_a: 'Oui. Pour une fuite, une panne électrique ou une autre panne urgente, appelez-nous ou choisissez « Urgent (aujourd’hui) » dans le formulaire.',
+  faq5_q: 'Comment demander un technicien ?', faq5_a: 'Remplissez le formulaire de devis sur cette page, appelez le +212 667 628508 ou envoyez un message WhatsApp. Nous planifions la visite et vous tenons informé jusqu’à la fin des travaux.',
+  faq6_q: 'Recevez-vous une facture ?', faq6_a: 'Oui. Chaque intervention est documentée, avec un devis et une facture numériques clairs.',
   trade_pool_d: "Nettoyage des piscines, traitement de l’eau et entretien des patios.",
   city: "Marrakech", nbh_list: "Médina|Guéliz|Hivernage|Palmeraie|Agdal|Kasbah|Mellah|M’hamid|Targa|Massira|Daoudiate|Semlalia|Sidi Ghanem|Route de l’Ourika|Route de Fès|Route d’Amizmiz",
   trade_photos: "Photos des services (section Nos services)", swipe_hint: "Faites glisser pour voir plus", tech_title: "Services techniques", crafts_title: "Artisanat traditionnel", place_name: "Lieu (riad, hôtel, villa, entreprise…)",
@@ -226,6 +240,13 @@ const xfr: Record<ExtraKey, string> = {
   trade_ac_d: "Installation et entretien de climatiseurs.", trade_general_d: "Chauffe-eau, pompes, maintenance préventive et dépannage d'urgence.", trade_renovation_d: "Rénovation complète ou partielle de riads, appartements, villas et locaux — une seule équipe pour tous les corps de métier, de l’étude à la livraison.",
 };
 const xar: Record<ExtraKey, string> = {
+  faq_kicker: 'الأسئلة الشائعة', faq_title: 'أسئلة متكررة',
+  faq1_q: 'ما الخدمات التي تقدمها STE BOUADI في مراكش؟', faq1_a: 'الترصيص والكهرباء والتكييف وسخانات الماء والمضخات والصيانة العامة وتنظيف المسابح والفناءات والتجديد، إضافة إلى الحرف التقليدية: الزليج والتدلاكت وخشب الأرز والصباغة والبناء والحدادة الفنية.',
+  faq2_q: 'ما المناطق التي تغطونها؟', faq2_a: 'مراكش فقط: المدينة القديمة وجليز والحي الشتوي والمسيرة وباقي أحياء المدينة، للرياضات والفنادق والمنازل والفيلات والشركات.',
+  faq3_q: 'هل عرض السعر مجاني؟', faq3_a: 'نعم، عرض السعر مجاني: صف حاجتك في النموذج عبر الموقع أو بالهاتف أو عبر واتساب، ونرد عليك بسرعة.',
+  faq4_q: 'هل تتدخلون في الحالات المستعجلة؟', faq4_a: 'نعم. في حالة تسرب ماء أو انقطاع الكهرباء أو أي عطل مستعجل، اتصل بنا أو اختر «مستعجل (اليوم)» في نموذج الطلب.',
+  faq5_q: 'كيف أطلب تقنيًا؟', faq5_a: 'املأ نموذج طلب عرض السعر في هذه الصفحة، أو اتصل بالرقم \u200e+212 667 628508\u200e، أو أرسل رسالة عبر واتساب. نبرمج الزيارة ونبقيك على اطلاع حتى انتهاء الأشغال.',
+  faq6_q: 'هل أحصل على فاتورة؟', faq6_a: 'نعم. كل تدخل موثّق، مع عرض سعر وفاتورة رقميين وواضحين.',
   trade_pool_d: "تنظيف المسابح ومعالجة الماء والعناية بالفناءات.",
   city: "مراكش", nbh_list: "المدينة القديمة|جليز|الحي الشتوي|النخيل|أكدال|القصبة|الملاح|المحاميد|تاركة|المسيرة|الداوديات|سملالية|سيدي غانم|طريق أوريكا|طريق فاس|طريق أمزميز",
   trade_photos: "صور الخدمات (قسم خدماتنا)", swipe_hint: "اسحب لرؤية المزيد", tech_title: "الخدمات التقنية", crafts_title: "الحِرف التقليدية", place_name: "المكان (رياض، فندق، فيلا، شركة…)",
@@ -250,6 +271,13 @@ const xar: Record<ExtraKey, string> = {
   trade_ac_d: "تركيب وصيانة المكيفات.", trade_general_d: "سخانات الماء، المضخات، صيانة وقائية وتدخلات مستعجلة.", trade_renovation_d: "ترميم وتجديد كلي أو جزئي للرياضات والشقق والفيلات والمحلات — فريق واحد لكل الحِرف، من الدراسة إلى التسليم.",
 };
 const xes: Record<ExtraKey, string> = {
+  faq_kicker: 'Preguntas frecuentes', faq_title: 'Preguntas frecuentes',
+  faq1_q: '¿Qué servicios ofrece STE BOUADI en Marrakech?', faq1_a: 'Fontanería, electricidad, climatización, calentadores y bombas, mantenimiento general, limpieza de piscinas y patios y renovación — además de artesanía tradicional: zellige, tadelakt, madera de cedro, pintura, albañilería y forja artística.',
+  faq2_q: '¿Qué zonas cubren?', faq2_a: 'Solo Marrakech: la Medina, Gueliz, Hivernage, Massira y los demás barrios de la ciudad — para riads, hoteles, casas, villas y empresas.',
+  faq3_q: '¿El presupuesto es gratuito?', faq3_a: 'Sí. El presupuesto es gratuito: describa su necesidad en el formulario en línea, por teléfono o por WhatsApp, y respondemos rápido.',
+  faq4_q: '¿Atienden urgencias?', faq4_a: 'Sí. Para una fuga, un corte eléctrico u otra avería urgente, llámenos o elija «Urgente (hoy)» en el formulario.',
+  faq5_q: '¿Cómo solicito un técnico?', faq5_a: 'Rellene el formulario de presupuesto de esta página, llame al +212 667 628508 o envíe un WhatsApp. Planificamos la visita y le informamos hasta el final de la obra.',
+  faq6_q: '¿Recibo factura?', faq6_a: 'Sí. Cada intervención queda documentada, con presupuesto y factura digitales claros.',
   trade_pool_d: "Limpieza de piscinas, tratamiento del agua y cuidado de patios.",
   city: "Marrakech", nbh_list: "Medina|Gueliz|Hivernage|Palmeraie|Agdal|Kasbah|Mellah|M'hamid|Targa|Massira|Daoudiate|Semlalia|Sidi Ghanem|Carretera de Ourika|Carretera de Fez|Carretera de Amizmiz",
   trade_photos: "Fotos de los servicios (sección Nuestros servicios)", swipe_hint: "Deslice para ver más", tech_title: "Servicios técnicos", crafts_title: "Artesanía tradicional", place_name: "Lugar (riad, hotel, villa, empresa…)",
