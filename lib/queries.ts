@@ -5,3 +5,5 @@ export async function memberMap() {
   const rows = await db()`SELECT id, name FROM members ORDER BY name`;
   return new Map<number, string>(rows.map((r) => [r.id, r.name]));
 }
+// Quotes share the invoices table; their number starts with "DV-"
+export const isQuoteNumber = (n: unknown) => String(n).startsWith("DV-");

@@ -15,7 +15,7 @@ export default async function Dashboard() {
     (SELECT COALESCE(SUM(paid_amount),0) FROM invoices WHERE date_trunc('month', issue_date) = date_trunc('month', ${today}::date)) AS paid_month,
     (SELECT COALESCE(SUM(t.total - inv.paid_amount),0) FROM invoices inv,
        LATERAL (SELECT COALESCE(SUM((i->>'qty')::numeric*(i->>'price')::numeric),0) AS total FROM jsonb_array_elements(inv.items) i) t
-     WHERE inv.status <> 'draft') AS unpaid`;
+     WHERE inv.status <> 'draft' AND inv.number NOT LIKE 'DV-%') AS unpaid`;
   const jobs = await sql`SELECT j.id, j.title, j.status, j.priority, j.member_ids, r.name AS riad FROM jobs j
     LEFT JOIN riads r ON r.id=j.riad_id WHERE j.scheduled_date=${today}::date ORDER BY j.priority='high' DESC, j.id`;
   const reqs = await sql`SELECT id, name, riad, message FROM requests WHERE status='new' ORDER BY created_at DESC LIMIT 5`;
