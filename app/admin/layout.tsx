@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 const NAV = [
   ["/admin", "nav_dashboard", "LayoutDashboard"], ["/admin/requests", "nav_requests", "Inbox"], ["/admin/jobs", "nav_jobs", "Hammer"],
-  ["/admin/schedule", "nav_schedule", "CalendarDays"], ["/admin/riads", "nav_riads", "Building2"], ["/admin/invoices", "nav_invoices", "ReceiptText"],
+  ["/admin/schedule", "nav_schedule", "CalendarDays"], ["/admin/riads", "nav_riads", "Building2"], ["/admin/quotes", "nav_quotes", "FileText"], ["/admin/invoices", "nav_invoices", "ReceiptText"],
   ["/admin/team", "nav_team", "Users"], ["/admin/settings", "nav_settings", "Images"],
 ] as const;
 

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { getT } from "@/lib/i18n";
 import { db } from "@/lib/db";
 import { deleteRiad } from "@/lib/actions";
-import { invoiceTotalSQL } from "@/lib/queries";
+import { billingPath, invoiceTotalSQL, isQuoteNumber } from "@/lib/queries";
 import RiadForm from "@/components/RiadForm";
 import Badge from "@/components/Badge";
 import PageHeader from "@/components/PageHeader";
@@ -19,7 +19,8 @@ export default async function RiadPage({ params }: { params: Promise<{ id: strin
   const [riad] = await sql`SELECT * FROM riads WHERE id=${id}`;
   if (!riad) notFound();
   const jobs = await sql`SELECT id, title, trade, status, price, scheduled_date::text AS d FROM jobs WHERE riad_id=${id} ORDER BY scheduled_date DESC NULLS FIRST, id DESC`;
-  const invoices = await sql.query(`SELECT id, number, status, issue_date::text AS d, paid_amount, ${invoiceTotalSQL} AS total FROM invoices WHERE riad_id=$1 ORDER BY id DESC`, [id]);
+  const docs = await sql.query(`SELECT id, number, status, issue_date::text AS d, paid_amount, ${invoiceTotalSQL} AS total FROM invoices WHERE riad_id=$1 ORDER BY id DESC`, [id]);
+  const quotes = docs.filter((d) => isQuoteNumber(d.number)), invoices = docs.filter((d) => !isQuoteNumber(d.number));
   const phone = intlPhone(riad.phone);
   return (
     <div className="space-y-6">
@@ -44,18 +45,20 @@ export default async function RiadPage({ params }: { params: Promise<{ id: strin
           </tbody></table>
         )}
       </section>
-      <section className="card">
-        <div className="mb-3 flex items-center justify-between"><h2 className="font-bold">{t("nav_invoices")}</h2>
-          <Link href={`/admin/invoices/new?riad=${id}`} className="btn-ghost">+ {t("new_invoice")}</Link></div>
-        {invoices.length === 0 ? <p className="text-sm text-ink/50">{t("no_invoices")}</p> : (
+      {([["quote", quotes], ["invoice", invoices]] as const).map(([kind, rows]) => (
+      <section key={kind} className="card">
+        <div className="mb-3 flex items-center justify-between"><h2 className="font-bold">{t(kind === "quote" ? "nav_quotes" : "nav_invoices")}</h2>
+          <Link href={`${billingPath(kind)}/new?riad=${id}`} className="btn-ghost">+ {t(kind === "quote" ? "new_quote" : "new_invoice")}</Link></div>
+        {rows.length === 0 ? <p className="text-sm text-ink/50">{t(kind === "quote" ? "no_quotes" : "no_invoices")}</p> : (
           <table className="table"><tbody>
-            {invoices.map((i) => (
-              <tr key={i.id}><td><Link href={`/admin/invoices/${i.id}`} className="font-semibold hover:text-terra">{i.number}</Link></td>
-                <td>{date(i.d)}</td><td>{money(i.total)}</td><td><Badge kind={i.status}>{t("inv_" + i.status)}</Badge></td></tr>
+            {rows.map((i) => (
+              <tr key={i.id}><td><Link href={`${billingPath(kind)}/${i.id}`} className="font-semibold hover:text-terra">{i.number}</Link></td>
+                <td>{date(i.d)}</td><td>{money(i.total)}</td><td><Badge kind={i.status}>{t((kind === "quote" ? "quote_" : "inv_") + i.status)}</Badge></td></tr>
             ))}
           </tbody></table>
         )}
       </section>
+      ))}
       <form action={deleteRiad}><input type="hidden" name="id" value={id} /><ConfirmButton label={t("delete")} message={t("delete") + " ?"} /></form>
     </div>
   );

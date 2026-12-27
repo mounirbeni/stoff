@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Building2, CalendarDays, Hammer, Images, Inbox, LayoutDashboard, ReceiptText, Users } from "lucide-react";
+import { Building2, CalendarDays, FileText, Hammer, Images, Inbox, LayoutDashboard, ReceiptText, Users } from "lucide-react";
 
-const ICONS = { LayoutDashboard, Hammer, CalendarDays, Building2, ReceiptText, Users, Inbox, Images } as const;
+const ICONS = { LayoutDashboard, Hammer, CalendarDays, Building2, FileText, ReceiptText, Users, Inbox, Images } as const;
 export type NavItem = { href: string; label: string; icon: keyof typeof ICONS; badge?: number };
 
 export default function AdminNav({ items }: { items: NavItem[] }) {
   const path = usePathname();
   return (
-    <nav className="grid grid-cols-4 gap-1 px-2 pb-3 lg:flex lg:flex-col lg:pb-0">
+    <nav className="grid grid-cols-5 gap-1 px-2 pb-3 lg:flex lg:flex-col lg:pb-0">
       {items.map(({ href, label, icon, badge }) => {
         const Icon = ICONS[icon];
         const active = href === "/admin" ? path === "/admin" : path.startsWith(href);

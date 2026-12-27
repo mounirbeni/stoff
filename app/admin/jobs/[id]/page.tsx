@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ReceiptText } from "lucide-react";
+import { FileText, ReceiptText } from "lucide-react";
 import { getT } from "@/lib/i18n";
 import { db } from "@/lib/db";
 import { deleteJob } from "@/lib/actions";
@@ -46,6 +46,7 @@ export default async function EditJob({ params }: { params: Promise<{ id: string
         </div>
       </section>
       <div className="flex flex-wrap gap-2">
+        <Link href={`/admin/quotes/new?job=${job.id}`} className="btn-ghost"><FileText className="size-4" />{t("new_quote")}</Link>
         <Link href={`/admin/invoices/new?job=${job.id}`} className="btn-ghost"><ReceiptText className="size-4" />{t("new_invoice")}</Link>
         <form action={deleteJob}><input type="hidden" name="id" value={job.id} /><ConfirmButton label={t("delete")} message={t("delete") + " ?"} /></form>
       </div>

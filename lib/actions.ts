@@ -7,6 +7,7 @@ import { db } from "./db";
 import { checkPassword, endSession, requireAuth, startSession } from "./auth";
 import { INVOICE_STATUSES, JOB_STATUSES, LOCALES, PRIORITIES, REQ_CATEGORIES, TRADES, URGENCIES } from "./dict";
 import { isISODate, todayISO } from "./dates";
+import { billingPath, isQuoteNumber } from "./queries";
 
 const str = (f: FormData, k: string, max = 2000) => {
   const v = f.get(k);
@@ -151,12 +152,15 @@ export async function deleteJob(f: FormData) {
 }
 
 /* ---------- invoices ---------- */
-export async function createInvoice(f: FormData) {
-  await requireAuth();
+function readItems(f: FormData) {
   const descs = f.getAll("item_desc").map(String), qtys = f.getAll("item_qty").map(String), prices = f.getAll("item_price").map(String);
-  const items = descs
+  return descs
     .map((d, i) => ({ desc: d.trim().slice(0, 300), qty: Number(qtys[i]?.replace(",", ".")) || 0, price: Number(prices[i]?.replace(",", ".")) || 0 }))
     .filter((it) => it.desc && it.qty > 0);
+}
+export async function createInvoice(f: FormData) {
+  await requireAuth();
+  const items = readItems(f);
   const year = new Date().getFullYear();
   const c = await db()`SELECT COUNT(*)::int AS n FROM invoices WHERE number LIKE ${"F-" + year + "-%"}`;
   const number = `F-${year}-${String(c[0].n + 1).padStart(4, "0")}`;
@@ -166,6 +170,19 @@ export async function createInvoice(f: FormData) {
   revalidatePath("/admin", "layout");
   redirect(`/admin/invoices/${r[0].id}`);
 }
+export async function createQuote(f: FormData) {
+  await requireAuth();
+  const day = dateOrNull(f, "issue_date") ?? todayISO();
+  const base = `DV-${day.replaceAll("-", "")}`;
+  const used = new Set((await db()`SELECT number FROM invoices WHERE number LIKE ${base + "%"}`).map((r) => r.number));
+  let number = base;
+  for (let i = 2; used.has(number); i++) number = `${base}-${i}`;
+  const r = await db()`INSERT INTO invoices (number, riad_id, job_id, issue_date, due_date, items, notes)
+    VALUES (${number}, ${intOrNull(f, "riad_id")}, ${intOrNull(f, "job_id")}, ${day},
+      ${dateOrNull(f, "due_date")}, ${JSON.stringify(readItems(f))}::jsonb, ${str(f, "notes")}) RETURNING id`;
+  revalidatePath("/admin", "layout");
+  redirect(`/admin/quotes/${r[0].id}`);
+}
 export async function updateInvoiceStatus(f: FormData) {
   await requireAuth();
   const id = intOrNull(f, "id");
@@ -173,7 +190,7 @@ export async function updateInvoiceStatus(f: FormData) {
   if (!id) return;
   if (status === "paid") {
     await db()`UPDATE invoices SET status='paid',
-      paid_amount=(SELECT COALESCE(SUM((i->>'qty')::numeric * (i->>'price')::numeric),0) FROM jsonb_array_elements(items) i) WHERE id=${id}`;
+      paid_amount=(SELECT COALESCE(SUM((i->>'qty')::numeric * (i->>'price')::numeric),0) FROM jsonb_array_elements(items) i) WHERE id=${id} AND number NOT LIKE 'DV-%'`;
   } else await db()`UPDATE invoices SET status=${status} WHERE id=${id}`;
   revalidatePath("/admin", "layout");
 }
@@ -186,9 +203,9 @@ export async function recordPayment(f: FormData) {
 export async function deleteInvoice(f: FormData) {
   await requireAuth();
   const id = intOrNull(f, "id");
-  if (id) await db()`DELETE FROM invoices WHERE id=${id}`;
+  const gone = id ? await db()`DELETE FROM invoices WHERE id=${id} RETURNING number` : [];
   revalidatePath("/admin", "layout");
-  redirect("/admin/invoices");
+  redirect(billingPath(gone[0] && isQuoteNumber(gone[0].number) ? "quote" : "invoice"));
 }
 
 /* ---------- attendance & requests ---------- */

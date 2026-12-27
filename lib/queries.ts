@@ -7,3 +7,7 @@ export async function memberMap() {
 }
 // Quotes share the invoices table; their number starts with "DV-"
 export const isQuoteNumber = (n: unknown) => String(n).startsWith("DV-");
+export type BillingKind = "invoice" | "quote";
+export const billingPath = (k: BillingKind) => (k === "quote" ? "/admin/quotes" : "/admin/invoices");
+/** SQL condition keeping only invoices or only quotes; `col` is the number column, never user input. */
+export const billingWhere = (k: BillingKind, col = "number") => `${col} ${k === "quote" ? "LIKE" : "NOT LIKE"} 'DV-%'`;
