@@ -8,6 +8,7 @@ import { checkPassword, endSession, requireAuth, startSession } from "./auth";
 import { INVOICE_STATUSES, JOB_STATUSES, LOCALES, PRIORITIES, REQ_CATEGORIES, TRADES, URGENCIES } from "./dict";
 import { isISODate, todayISO } from "./dates";
 import { billingPath, isQuoteNumber } from "./queries";
+import { isAdvert } from "./spam";
 
 const str = (f: FormData, k: string, max = 2000) => {
   const v = f.get(k);
@@ -52,6 +53,8 @@ export async function submitRequest(_: unknown, f: FormData) {
   if (!name || !message) return { ok: false };
   const phone = str(f, "phone", 40);
   if (!phone) return { ok: false };
+  if (isAdvert({ texts: [name, message, str(f, "riad", 160), str(f, "address", 300), str(f, "neighborhood", 120)], email: str(f, "email", 160) }))
+    return { ok: false, advert: true };
   const pick = (k: string, ok: readonly string[]) => { const v = str(f, k, 40); return v && ok.includes(v) ? v : null; };
   const category = pick("category", REQ_CATEGORIES), service = pick("service", [...TRADES, "other"]), urgency = pick("urgency", URGENCIES);
   const d = str(f, "preferred_date", 10), preferred = d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null;

@@ -1,5 +1,5 @@
 "use client";
-import { useActionState, useEffect, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { login, submitRequest } from "@/lib/actions";
 import { NEIGHBORHOODS, REQ_CATEGORIES, TRADES, URGENCIES } from "@/lib/dict";
@@ -52,7 +52,9 @@ export function QuoteForm({ t }: { t: Record<string, string> }) {
     go(2);
   };
   return (
-    <form ref={top} action={action} className="scroll-mt-24">
+    <form ref={top} action={action} className="scroll-mt-24"
+      // Submitted by hand so a refused message stays in the form instead of being cleared
+      onSubmit={(e) => { e.preventDefault(); const data = new FormData(e.currentTarget); startTransition(() => action(data)); }}>
       <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
       <ol className="mb-6 grid grid-cols-2 gap-3">
@@ -118,6 +120,7 @@ export function QuoteForm({ t }: { t: Record<string, string> }) {
           <datalist id="mk-neighborhoods">{(t.nbh_list ? t.nbh_list.split("|") : [...NEIGHBORHOODS]).map((n) => <option key={n} value={n} />)}</datalist>
         </div>
         <div className="sm:col-span-2"><label className="label">{t.f_address} *</label><input name="address" required autoComplete="street-address" className="input" /></div>
+        {state && "advert" in state && <p role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-800 sm:col-span-2">{t.advert_refused}</p>}
         <div className="flex flex-col-reverse gap-3 sm:col-span-2 sm:flex-row sm:items-center">
           <button type="button" onClick={() => go(1)} className="btn-ghost py-2.5"><ArrowLeft className="size-4 rtl:-scale-x-100" />{t.f_back}</button>
           <button className="btn w-full sm:w-auto" disabled={pending}>{t.send}</button>

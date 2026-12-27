@@ -50,7 +50,7 @@ const en = {
   why3_t: "Transparent & professional", why3_d: "Written quotes, digital invoices and a full history for every riad.",
   quote_title: "Request a quote", quote_sub: "Tell us about your property and your needs. We reply quickly.",
   your_name: "Your name", riad_name: "Place name (riad, hotel, villa…)", message: "Your need", send: "Send request",
-  sent_ok: "Thank you! Your request has been received. We will contact you shortly.", admin_area: "Leader area", rights: "All rights reserved.",
+  sent_ok: "Thank you! Your request has been received. We will contact you shortly.", advert_refused: "Advertising and links are not accepted. If you need our services, remove the link and describe the work.", admin_area: "Leader area", rights: "All rights reserved.",
 };
 type BaseKey = keyof typeof en;
 
@@ -91,7 +91,7 @@ const fr: Record<BaseKey, string> = {
   why3_t: "Transparence et professionnalisme", why3_d: "Devis écrits, factures numériques et historique complet pour chaque riad.",
   quote_title: "Demander un devis", quote_sub: "Parlez-nous de votre lieu et de vos besoins. Nous répondons rapidement.",
   your_name: "Votre nom", riad_name: "Nom du lieu (riad, hôtel, villa…)", message: "Votre besoin", send: "Envoyer la demande",
-  sent_ok: "Merci ! Votre demande a bien été reçue. Nous vous contactons très vite.", admin_area: "Espace chef", rights: "Tous droits réservés.",
+  sent_ok: "Merci ! Votre demande a bien été reçue. Nous vous contactons très vite.", advert_refused: "Les messages publicitaires et les liens ne sont pas acceptés. Pour une demande de travaux, retirez le lien et décrivez votre besoin.", admin_area: "Espace chef", rights: "Tous droits réservés.",
 };
 
 const ar: Record<BaseKey, string> = {
@@ -131,7 +131,7 @@ const ar: Record<BaseKey, string> = {
   why3_t: "شفافية واحترافية", why3_d: "عروض أسعار مكتوبة، فواتير رقمية، وسجل كامل لكل رياض.",
   quote_title: "اطلب عرض سعر", quote_sub: "حدّثنا عن مكانك واحتياجاتك، وسنردّ عليك بسرعة.",
   your_name: "اسمك", riad_name: "اسم المكان (رياض، فندق، فيلا…)", message: "احتياجك", send: "إرسال الطلب",
-  sent_ok: "شكرًا! تم استلام طلبك وسنتواصل معك قريبًا.", admin_area: "فضاء القائد", rights: "جميع الحقوق محفوظة.",
+  sent_ok: "شكرًا! تم استلام طلبك وسنتواصل معك قريبًا.", advert_refused: "لا نقبل الرسائل الإعلانية ولا الروابط. إذا كنت تحتاج إلى خدماتنا، احذف الرابط وصِف العمل المطلوب.", admin_area: "فضاء القائد", rights: "جميع الحقوق محفوظة.",
 };
 
 const es: Record<BaseKey, string> = {
@@ -171,7 +171,7 @@ const es: Record<BaseKey, string> = {
   why3_t: "Transparencia y profesionalidad", why3_d: "Presupuestos por escrito, facturas digitales e historial completo de cada riad.",
   quote_title: "Pedir presupuesto", quote_sub: "Cuéntenos sobre su inmueble y sus necesidades. Respondemos rápido.",
   your_name: "Su nombre", riad_name: "Nombre del lugar (riad, hotel, villa…)", message: "Su necesidad", send: "Enviar solicitud",
-  sent_ok: "¡Gracias! Hemos recibido su solicitud. Le contactaremos pronto.", admin_area: "Área del jefe", rights: "Todos los derechos reservados.",
+  sent_ok: "¡Gracias! Hemos recibido su solicitud. Le contactaremos pronto.", advert_refused: "No aceptamos publicidad ni enlaces. Si necesita nuestros servicios, quite el enlace y describa el trabajo.", admin_area: "Área del jefe", rights: "Todos los derechos reservados.",
 };
 
 
